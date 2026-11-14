@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Plain talk">
+  <rect x="6" y="10" width="52" height="34" rx="9" fill="#1f6feb"/>
+  <path d="M22 43h12l-12 11z" fill="#1f6feb"/>
+  <rect x="15" y="20" width="20" height="4" rx="2" fill="#ffffff"/>
+  <rect x="15" y="29" width="32" height="4" rx="2" fill="#ffffff"/>
+</svg>

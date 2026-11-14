@@ -1,15 +1,18 @@
 <div align="center">
 
-# Plugin skills guide
+# Historical plugin skills catalog
 
-*What every installed plugin actually gives you, skill by skill, in plain words*
+*A skill-by-skill catalog of bundles seen in an earlier workstation snapshot*
 
 [Repository](../../README.md) · [Skills inventory](skills-inventory.md) · [Agent setup](../setup/agent-setup.md)
 
 </div>
 
-Snapshot: 2026-10-24, Claude-side versions. Codex runs the same plugins; its
-`superpowers` 7.0.0 and `pstack` 0.15.32 are newer.
+Historical snapshot: 2026-10-24, Claude-side versions. These bundles are not
+currently active in the checked setup; see the current
+[Skills and plugin inventory](skills-inventory.md). The descriptions below
+record what the earlier snapshot contained and should not be used to infer
+what is installed now.
 
 ---
 

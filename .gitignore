@@ -6,6 +6,17 @@ node_modules/
 *.log
 reports/
 
+# Local DSH experiments, review artifacts, backups, and secrets
+.impeccable/
+*-rename-backup-*/
+session-inspector/
+9000
+.env
+.env.*
+!.env.example
+.credentials.yaml
+*.bak
+
 # junctions into .agents/skills — main copies are committed there; links stay local
 .claude/skills/jd-to-portfolio-tutor/
 .claude/skills/job-description-analyzer/

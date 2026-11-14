@@ -1,0 +1,4 @@
+- insert:
+    - id: eli5
+      name: '@playground/eli5'
+      config: {}

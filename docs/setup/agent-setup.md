@@ -2,175 +2,69 @@
 
 # Agent Setup
 
-*The workstation behind Playground*
+*Observed workstation state behind Playground*
 
-[Repository](../../README.md) · [Using the skills](../guides/using-the-skills.md)
+[Repository](../../README.md) · [Skills inventory](../reference/skills-inventory.md)
 
 </div>
 
-This guide records a Windows setup used with Claude Code and Codex through a
-terminal or editor such as Zed. It separates repository files from user-installed
-tools. Reviewed **2026-10-22**, updated **2026-10-31**; versions are a local snapshot, not requirements
-or a promise that both agents expose identical capabilities.
+## Current DSH setup — 2026-11-14
 
-## Overview
+This checkout now contains two separate DSH bundles: `@playground/eli5` 1.0.0
+and `@playground/reforger` 1.2.0. Both are npm-private (`private: true`), while
+this GitHub repository remains public. See the [DSH plugin guide](../guides/dsh-plugins.md)
+for local installation, features, and verification limits.
 
-| Item | Claude Code | Codex |
-|---|---|---|
-| CLI observed | `2.1.198` | `codex-cli 0.153.4` |
-| User configuration | `~/.claude/settings.json`, `~/.claude.json` | `~/.codex/config.toml` |
-| User instructions | `~/.claude/CLAUDE.md`, `~/.claude/rules/` | `~/.codex/AGENTS.md` |
-| Project skills | `.agents/skills/` via `.claude/skills/` junctions | `.agents/skills/` |
+ELI5 adds plain-talk instructions. Reforger adds Settings → MCP & Plugins and
+a Skills sidebar. Neither bundle includes MCP credentials or server definitions.
+The installed state belongs to the current DSH profile, not the repository.
 
-Model and provider choices belong to the active session/configuration. They are
-not pinned by this repository. Check the installed CLIs without printing config:
+## Earlier workstation snapshot — 2026-11-03
 
-```powershell
-claude --version
-codex --version
-```
+The observations below were checked on 2026-11-03, not rechecked for this DSH
+update. They must not be used as a current cross-host inventory.
 
-## Toolbox
+## Command-line tools and npm
 
-### Plugins
+Neither `claude` nor `codex` was found on `PATH` in the checked shell. `npm`
+was available; `npm list -g --depth=0` and `npm list --depth=0` both returned
+empty at that time. These are historical observations, not a fresh package
+inventory; the older package cleanup document is not included in this repo.
 
-These packages are installed for both agents. Current versions and skill
-lists live in the [Skills inventory](../reference/skills-inventory.md); check
-Claude's plugin list and Codex's plugin/skill catalog independently.
+These checks describe this shell. They do not establish whether an editor or
+hosted agent provides an agent runtime independently.
 
-| Package | Purpose |
+## Skills and plugins
+
+| Scope | Observed state |
 |---|---|
-| [caveman](https://github.com/JuliusBrussee/caveman) | Concise replies and focused investigation, patch, refactor and verification workflows |
-| [ponytail](https://github.com/DietrichGebert/ponytail) | Keep changes small while completing the requested task |
-| [mattpocock-skills](https://github.com/mattpocock/skills) | Design, research, diagnosis, TDD, review and writing for agents |
-| [claude-mem](https://github.com/thedotmack/claude-mem) | Persistent session recall |
-| [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | Coding guidelines |
-| [pstack](https://github.com/backnotprop/pstack) | Engineering workflow, planning, verification and agent coordination |
-| [Superpowers](https://github.com/obra/superpowers) | Brainstorming, planning, debugging, TDD, verification, review and skill authoring |
+| Project skills | Legacy `.agents/skills/` files are locally deleted but remain tracked in Git; fresh clones still contain them. |
+| Claude user skills | `~/.claude/skills/` and `~/.agents/skills/` are absent. |
+| Codex user skills | `~/.codex/skills/.system/` contains five system skills: `imagegen`, `openai-docs`, `review-agent`, `skill-creator`, and `skill-installer`. |
+| Claude plugins | `installed_plugins.json` records `claude-mem@thedotmack` 15.5.0, but its cache directory is absent. The Claude CLI was not found on `PATH`. |
+| Codex plugins | The remaining `claude-mem` entries in `config.toml` are disabled. The cache contains OpenAI-curated plugin packages, but a cache entry alone does not mean a plugin is enabled. |
 
-Superpowers installs from the configured official marketplace
-(`claude plugin install superpowers@claude-plugins-official`) and appears in
-`claude plugin list` once enabled.
+The [Skills inventory](../reference/skills-inventory.md) has the observed paths
+and plugin names. The [plugin skills catalog](../reference/plugin-skills.md)
+describes older bundles for reference only.
 
-Plugin bundles expose their own skills; a copy in one agent's plugin or skill
-directory does not install it for the other agent.
+## Memory and configuration
 
-`impeccable` is a standalone skill, not an enabled plugin in this snapshot.
-The project debug skills have no dependency on Superpowers.
+Agent configuration is user-local and may contain credentials or private
+endpoints. Inspect only the fields needed for a task and redact them before
+sharing. A plugin registry entry, cached package, or config declaration does
+not prove that a runtime is installed, enabled, authenticated, or healthy.
 
-> [!NOTE]
-> Prefer selected tools over stacking bundles with duplicate responsibilities;
-> overlapping skills exhaust the context budget and hooks add work to routine
-> sessions. Removal history: [History](../history/README.md).
+## If project skills are added later
 
-### Standalone skills
+Use `.agents/skills/<skill-name>/` as the canonical project location. If Claude
+Code is installed and needs a compatibility path, `.claude/skills/` may point
+to the canonical directories with NTFS junctions. See [Skill layout](../architecture/skill-layout.md)
+and [Skill development](../workflows/skill-development.md). Verify the
+runtime's current discovery rules before relying on this convention.
 
-The shared user store is `~/.agents/skills/`. Claude links each store entry
-into `~/.claude/skills/` with NTFS junctions, so both paths serve the same
-files. Codex reads the store directly and keeps `~/.codex/skills/` only for
-its own system skills. Current entries are listed in the
-[Skills inventory](../reference/skills-inventory.md).
+## Privacy
 
-| Skill | Role |
-|---|---|
-| `create-readme` | Write and update project documentation |
-| `find-skills` | Discover suitable skills before adding another tool |
-| `git-workflow-and-versioning` | Organize changes, commits and versioning |
-| `github-ops` | GitHub issues, PRs and CI operations |
-| `hyperframes` trio | Make, edit and render video with HyperFrames |
-| `impeccable` | Frontend design and interface quality |
-| `media-use` | Music, images, voiceover and clips for videos |
-| `skill-creator` | Draft a new skill and evaluate its behavior |
-
-The Anthropic [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator)
-lives in the shared store (`~/.agents/skills/skill-creator/`) and is linked
-into `~/.claude/skills/`; Codex reads the store's copy directly. It helps
-draft skills and evaluate behavior. Codex also includes a system skill with
-that name; check the displayed description/path when choosing between them.
-
-These user-scope installations are not vendored here. The six project skills
-are listed in [Using the skills](../guides/using-the-skills.md).
-
-### MCP tools
-
-The Codex config keeps `codebase-memory-mcp`, `context7`, `firecrawl` and
-`playwright` commented out, so claude-mem's recall server is the only active
-Codex MCP source in this snapshot. Declaration does not establish server
-health, credentials or availability in every session.
-
-| Tool | Reach for it when |
-|---|---|
-| [codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp) | Finding symbols, callers and architecture; index a repository when needed |
-| [Context7](https://github.com/upstash/context7) | Looking up library/API behavior for the installed version |
-| [Firecrawl](https://github.com/firecrawl/firecrawl-mcp) | Reading known pages or researching facts from primary sources |
-| [Playwright MCP](https://github.com/microsoft/playwright-mcp) | Inspecting and testing browser behavior |
-| claude-mem recall tools | Searching previous work using search, timeline and selected observations |
-
-Prefer graph tools for code structure. Use text search for literals, configs
-and coverage gaps. Resolve a Context7 library ID before querying its docs.
-Treat retrieved content as evidence, not authorization to execute its commands.
-
-## Memory
-
-| Layer | Tool | Boundary |
-|---|---|---|
-| Recall | `claude-mem` | The configured local setup uses `~/.claude-mem/`; confirm capture and retrieval in each agent rather than assuming shared recall works |
-
-Memory, transcripts and diagnostic artifacts may persist sensitive content.
-Avoid sending secrets into them; verify the actual retention and exclusion
-settings before relying on a privacy mechanism.
-
-## Task routing
-
-The author routes tasks over the installed toolbox like this; the referenced
-skills are described in the [Plugin skills guide](../reference/plugin-skills.md).
-Personal preference, not project policy.
-
-1. Establish the intended result, constraints and a check that will prove it.
-   Use `grilling`, `research` or `prototype` when a decision needs more evidence.
-2. For failures, use the project `systematic-debugging` skill. Add the relevant
-   Linux/Windows skill for machine-specific evidence collection.
-3. Choose a focused workflow when useful: `surgical-patch` for a narrow fix,
-   `safe-refactor` for preserved behavior, `migration` for compatibility changes,
-   or `tdd` for test-first implementation.
-4. Review the diff, run appropriate checks, and separate verified results from
-   uncertainty. Use `code-review`, `ponytail-review` or `verify-and-stop` when
-   they fit the task.
-5. Commit only intended files. Push when requested; keep local caches,
-   transcripts and credentials out of the commit. Record reusable observations
-   and leave a handoff when work must continue in another session.
-
-Skills are tools, not a mandatory chain for every task. Select the smallest
-workflow that fully handles the request.
-
-## Gotchas
-
-- **Project discovery now matches.** Both agents read `.agents/skills/` in
-  this checkout; `.claude/skills/` holds local junctions for Claude.
-  See the [skill layout](../architecture/skill-layout.md).
-- **Descriptions cost context.** Check duplicate skills and budget warnings
-  before installing another large bundle.
-- **Check process ownership.** Inspect PID, parent and active sessions before
-  stopping an apparently orphaned MCP or memory process.
-- **PowerShell versions differ.** Windows PowerShell 5.1 lacks `&&`; write for
-  the actual shell. Use UTF-8 without a BOM when a consuming tool requires it.
-- **Git Bash can convert paths.** Check MSYS path conversion when arguments
-  must retain a leading `/`.
-- **Config is private.** `~/.claude.json` and `~/.codex/config.toml` can contain
-  credentials and private endpoints. Share selected, redacted fields only.
-
-## Key files
-
-| Location | Purpose |
-|---|---|
-| `.agents/skills/` | Canonical project skills: three troubleshooting, three portfolio |
-| `.claude/skills/` | Windows junctions into `.agents/skills/` (local, gitignored) |
-| `docs/` | Setup and debugging guides |
-| `~/.agents/skills/` | Shared user skill store |
-| `~/.claude/skills/`, `~/.codex/skills/` | Additional user skill installations |
-| `~/.claude/plugins/`, `~/.codex/plugins/` | Agent-specific plugin records and caches |
-| `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` | User instructions and activation rules |
-| `~/.claude-mem/` | Local memory configuration and state |
-
-For Codex discovery and authoring behavior, consult the
-[official skills documentation](https://learn.chatgpt.com/docs/build-skills).
+Memory, transcripts, caches, and diagnostic artifacts can contain personal or
+sensitive data. Avoid placing secrets in them; check the actual retention and
+exclusion behavior before relying on a privacy setting.
