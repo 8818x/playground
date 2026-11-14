@@ -1,36 +1,50 @@
 # ELI5
 
-`@playground/eli5` 1.0.0 — a Host-only DSH plugin for short, plain answers.
-This is separate from [Reforger](../reforger/README.md).
+Asks the DSH agent to give short, plain answers.
 
-## Behavior
+**Package:** `@playground/eli5` · **Version:** 1.0.0
 
-Registers the `eli5:mode` system-prompt section at order `10250`. It asks for:
+## What changes
 
-- Small words, short sentences, and only necessary detail.
-- What changed, whether it worked, and what to do next.
-- At most two choices, with a recommendation.
-- Exact paths and commands.
+ELI5 adds instructions asking the agent to:
 
-The exact text lives in [index.js](index.js). This is a style instruction,
-not a guarantee about every answer. It grants no tools or permissions.
+- Use small words, short sentences, and only necessary detail.
+- Say what changed, whether it worked, and what to do next.
+- Offer at most two choices, with a recommendation.
+- Keep paths and commands exact.
 
-## Install and edit
+These are style instructions, not a guarantee about every answer. ELI5 adds
+no tools or permissions. It is separate from [Reforger](../reforger/README.md).
 
-Ask DSH to install this folder as a local bundle. Use DSH's plugin manager to
-enable or disable it. If it reports `restart-required`, close and reopen DSH.
-Keep the linked folder in place after installation.
+## Install and use
 
-Edit [index.js](index.js) to change the prompt. Do not rename or edit Reforger
-when working on ELI5. Check fresh-session behavior after reloading the plugin.
+Follow the [installation guide](../docs/guides/dsh-plugins.md#install-from-this-repo).
+Use DSH's plugin manager to enable or disable ELI5. If the result says
+`restart-required`, close and reopen DSH. Keep the installed source folder
+in place.
 
-## Checks and packaging
+Start a fresh session and ask for a brief answer to check the style.
 
-Run `node --check eli5/index.js` from the repository root. Then check that the
-ELI5 entry is enabled in DSH and ask for a brief answer. Syntax alone does not
-prove the prompt is live.
+## Change the prompt
 
+Edit the text in [index.js](index.js), then reload the plugin through DSH's
+plugin manager. Restart DSH if requested and test in a fresh session.
+Editing ELI5 does not require changes to Reforger.
+
+For maintainers: this Host-only plugin runs in DSH, not in the browser.
+It registers the `eli5:mode` system-prompt section at order `10250`.
+
+## Check the source
+
+From the repo root, run:
+
+```powershell
+node --check eli5/index.js
+```
+
+This checks JavaScript syntax, not whether DSH has loaded the prompt.
 No dependencies, install scripts, secrets, or build step are required.
-The manifest has `"private": true` to block npm publication. Source remains
-visible in the public GitHub repo. English and Thai display metadata are shipped.
-See the [shared guide](../docs/guides/dsh-plugins.md) for both plugins.
+English and Thai display metadata are included.
+
+The GitHub repo is public. The manifest's `"private": true` blocks npm
+publication; it does not hide the source.

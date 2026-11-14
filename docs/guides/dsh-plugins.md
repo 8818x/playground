@@ -1,48 +1,84 @@
-# DSH plugins
+# Install and check the DSH plugins
 
-Updated 2026-11-14. Playground contains two independent local bundles:
+Playground contains two separate plugins. Install either one or both.
 
-| Folder | Package | Version | Entry |
+| Plugin | Package | Version | Folder |
 |---|---|---|---|
-| [eli5](../../eli5/README.md) | `@playground/eli5` | 1.0.0 | `eli5` |
-| [reforger](../../reforger/README.md) | `@playground/reforger` | 1.2.0 | `reforger` |
+| [ELI5](../../eli5/README.md) | `@playground/eli5` | 1.0.0 | `eli5` |
+| [Reforger](../../reforger/README.md) | `@playground/reforger` | 1.2.0 | `reforger` |
 
-Both manifests have `"private": true`. This prevents npm publication; the GitHub
-repository remains public. Do not run `npm publish` or commit local credentials.
+ELI5 asks the agent to use short, plain answers. Reforger adds
+**Settings → MCP & Plugins** and a right-sidebar **Skills** tab.
+A DSH bundle is a folder that DSH can install as a plugin package.
 
-## Install from this checkout
+## Install from this repo
 
-1. Open DSH and ask the agent to install the desired folder as a local bundle
-   using its absolute path. Use DSH's plugin manager, not a copied profile patch.
-2. Check the result. `applied` and `restart-required` are different outcomes.
-3. If a restart is required, close and reopen DSH. Keep linked folders in place.
-4. Check the built-in plugin manager for the exact installed package and state.
+1. Open the repo in DSH and ask the agent to install the desired plugin:
 
-No dependency installation or build is required for these source bundles.
-Do not start a separate web server for Reforger. Remove a linked installation
-through DSH before moving or renaming its source folder.
+   ```text
+   Use DSH's plugin manager to install @playground/eli5 from the eli5 folder in this workspace.
+   ```
 
-## What each one does
+   For Reforger:
 
-ELI5 adds a global plain-talk prompt section. Its text is in
-[eli5/index.js](../../eli5/index.js).
+   ```text
+   Use DSH's plugin manager to install @playground/reforger from the reforger folder in this workspace.
+   ```
 
-Reforger adds **Settings → MCP & Plugins** and a right-sidebar **Skills** tab.
-MCP switches operate at profile scope; Skills is a catalog viewer with search,
-filters, and expandable descriptions, not a skill enable/disable manager.
-External-plugin controls use Loader entry IDs. See the
-[Reforger README](../../reforger/README.md) for filter, scope, and error-state limits.
+2. Read the install result:
 
-## Verification
+   | Result | What to do |
+   |---|---|
+   | `applied` | Check the plugin in DSH. |
+   | `restart-required` | Close and reopen DSH, then check the plugin. A page refresh is not enough. |
 
-- Run `node --check` on both Host entry files and Reforger's client file.
-- Parse manifests and locale JSON; verify `private` is the boolean `true`.
-- Check exported icons and referenced detail assets exist.
-- Inspect the actual DSH UI after reload/restart. Test searches, filters,
-  expansion, and switch outcomes. Never disable Reforger as a casual test of
-  the very panel needed to re-enable it; use the built-in manager for recovery.
+3. Open DSH's built-in plugin manager. Check the package name and whether it is
+   enabled. Do not copy profile patches by hand to install these bundles.
 
-Static checks do not prove a live reload, API success, or visual correctness.
-Keep profile files, API keys, attachments other than intended artwork, caches,
-and rename backups out of Git. Reforger reads existing MCP configuration and
-must not copy credentials into its bundle.
+These plugins need no dependency installation, build step, npm publication,
+or separate web server. A local install links to its source folder, so keep
+that folder in place. Remove the installation through DSH before moving or
+renaming the folder.
+
+## Check that they work
+
+- **ELI5:** start a fresh session and ask for a brief answer. The plugin asks
+  for a style; it cannot guarantee that every response follows it.
+- **Reforger Settings:** open **MCP & Plugins**. Check both searches, the
+  server states, plugin rows, and switch results.
+- **Reforger Skills:** open the right-sidebar tab. Test all four filters and
+  click a skill name to expand its description and any available path.
+
+MCP switches affect the current DSH profile, not just the open workspace.
+Skills has no enable/disable control. Its scope badges and the external-plugin
+filter can be wrong; see [Reforger's known limits](../../reforger/README.md#known-limits).
+
+If a switch reports an error, reopen the page and check the saved state.
+If you turn off Reforger and its panel disappears, use DSH's built-in plugin
+manager to turn it back on.
+
+## Checks for maintainers
+
+From the repo root, run:
+
+```powershell
+node --check eli5/index.js
+node --check reforger/index.js
+node --check reforger/client.js
+```
+
+Also parse the manifests and locale JSON, check that referenced icons and
+detail assets exist, and verify that `private` is the boolean `true`.
+These file checks do not prove that the UI loaded or a switch worked.
+Check the actual DSH UI after reloading or restarting.
+
+## Keep secrets out of Git
+
+The GitHub repo is public. Both manifests use `"private": true` to prevent
+npm publication, not to hide the source. Do not run `npm publish`.
+
+Do not commit profile files, API keys, caches, rename backups, or unrelated
+attachments. Reforger reads existing MCP settings; it must not copy credentials
+into its folder.
+
+Updated 2026-11-14.

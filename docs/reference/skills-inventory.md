@@ -1,84 +1,41 @@
-<div align="center">
+# Plugins and project skills
 
-# Skills and plugin inventory
+## DSH plugins
 
-*Observed user-scope and project-scope state*
+| Plugin | Package | Version | Purpose |
+|---|---|---|---|
+| [ELI5](../../eli5/README.md) | `@playground/eli5` | 1.0.0 | Short, plain answers. |
+| [Reforger](../../reforger/README.md) | `@playground/reforger` | 1.2.0 | MCP and plugin controls, plus a searchable Skills panel. |
 
-[Repository](../../README.md) · [Agent setup](../setup/agent-setup.md) · [Using the skills](../guides/using-the-skills.md)
+Both packages use `"private": true` to block npm publication.
+See the [installation guide](../guides/dsh-plugins.md).
 
-</div>
+## Project skills
 
-## Current DSH view — 2026-11-14
+The project skill pack covers these tasks:
 
-The new additions are `@playground/eli5` 1.0.0 and `@playground/reforger` 1.2.0.
-The legacy project skill pack remains tracked in Git. Reforger reads the open session's user-invocable
-skill catalog, including visible User, Bundled, and workspace skills. Catalog
-size can change by session and is not fixed at 35. Office skills and `dsh-doc`
-come from DSH packages; this repo does not carry their source.
+| Skill | Task |
+|---|---|
+| `systematic-debugging` | Trace bugs, test failures, and performance problems. |
+| `linux-troubleshooting` | Investigate Linux services, resources, and connectivity. |
+| `windows-troubleshooting` | Investigate Windows crashes, slowness, and system issues. |
+| `job-description-analyzer` | Break down a job description into requirements. |
+| `jd-to-portfolio-tutor` | Plan portfolio work around a job description. |
+| `portfolio-case-study-writer` | Write a portfolio case study. |
 
-Scope labels currently use path heuristics, including a Bundled fallback for
-missing paths. They are not authoritative install-origin metadata. See the
-[Reforger limits](../../reforger/README.md) before relying on the badges.
+Project skills follow the [skill layout](../architecture/skill-layout.md).
+Check the agent's skill menu before asking it to use a skill.
 
-## Earlier workstation snapshot — 2026-11-03
+## Skills in Reforger
 
-The observations below were not rechecked as part of the DSH plugin work.
-They record files and configuration, not proof of a working runtime.
+Reforger lists skills the user can invoke in the current session. The list can
+change between sessions; it is not fixed at 35. Skills available only to the
+model may not appear.
 
-## Project scope
+Use **All**, **User**, **This workspace**, and **Bundled** to filter the list.
+Badges are inferred from paths and can be wrong. See
+[Reforger's limits](../../reforger/README.md#known-limits) and the
+[skill usage guide](../guides/using-the-skills.md).
 
-Git retains the six legacy project skills under `.agents/skills/`. Their
-files are locally deleted in the current working tree, but the deletions are
-not included in this DSH plugin upload. A fresh clone still has the pack;
-its discovery and behavior have not been revalidated in DSH. The two new
-plugin folders do not bundle additional project skills.
-
-## Claude Code user scope (`~/.claude`)
-
-- `~/.claude/skills/` is absent.
-- `plugins/installed_plugins.json` contains one record:
-  `claude-mem@thedotmack` version `15.5.0`, scope `user`.
-- Its recorded cache path under `plugins/cache/` is absent. The Claude CLI was
-  also not found on `PATH` in the checked shell, so the record does not
-  establish an available plugin runtime.
-
-## Codex user scope (`~/.codex`)
-
-### System skills
-
-`~/.codex/skills/.system/` contains these five bundled skills:
-
-- `imagegen`
-- `openai-docs`
-- `review-agent`
-- `skill-creator`
-- `skill-installer`
-
-There are no other skill directories under `~/.codex/skills/` in this snapshot.
-
-### Plugins
-
-No enabled plugin entry was found in `config.toml`. The remaining `claude-mem`
-plugin and MCP entries are disabled. The cache still contains these packages;
-cache presence does not enable them:
-
-| Package | Cached version |
-|---|---:|
-| `google-drive` | `0.1.22` |
-| `openai-templates` | `0.1.1` |
-| `plugin-management` | `0.1.0` |
-| `sites` | `1.1.2` |
-| `work-pets` | `0.1.6` |
-
-## CLI and npm
-
-Neither `claude` nor `codex` was found on `PATH` in the checked shell. Both the
-global and project-level npm package lists were empty in that earlier check.
-This is not a current npm inventory. The older cleanup document is not included
-in this repository.
-
-## Earlier plugin catalog
-
-The detailed skill-by-skill list in [Plugin skills catalog](plugin-skills.md)
-describes a 2026-10-24 snapshot. It is historical and is not the current
-installed skill list.
+The [skill-pack reference](plugin-skills.md) describes additional third-party
+packs. They are not required by ELI5 or Reforger.

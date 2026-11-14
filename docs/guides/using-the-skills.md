@@ -1,50 +1,46 @@
-<div align="center">
+# Find and use skills
 
-# Using skills
+A skill gives the agent instructions for a task. It does not grant extra tools
+or permission to change files.
 
-*Check what is available, then brief the agent around the task*
+## Find a skill in DSH
 
-[Repository](../../README.md) · [Skill layout](../architecture/skill-layout.md) · [Skill development](../workflows/skill-development.md)
+With Reforger enabled:
 
-</div>
+1. Open **Skills** in the right sidebar.
+2. Search by name or description.
+3. Use **All**, **User**, **This workspace**, or **Bundled** to filter results.
+4. Click a skill name to read the full description and path, when available.
 
-The new plugin folders ship two DSH bundles, not an additional skill pack.
-Git also retains legacy project skills; see the inventory for their local state.
-With Reforger
-enabled, open the right-sidebar Skills tab to see the current session's
-user-invocable catalog. Search names or descriptions, filter All / User /
-This workspace / Bundled, and click a name for the full description and any
-available path. There are no skill enable/disable or author controls.
+The panel lists skills the user can invoke in the current session. It may omit
+skills available only to the model. It has no skill on/off or author controls.
+Scope badges can be wrong; see [Reforger's limits](../../reforger/README.md#known-limits).
 
-Badges use path heuristics and can be wrong; see the
-[Reforger README](../../reforger/README.md). The agent's full skill catalog may
-also contain model-only skills that this panel does not show. Other hosts have
-their own discovery rules; older observations in the
-[inventory](../reference/skills-inventory.md) remain explicitly dated.
+## Give the agent a clear task
 
-## Brief the agent
+Name a skill available in the session, then state:
 
-When a relevant skill is available, name it and provide the task context:
-symptom and impact, exact target, onset and timezone, recent changes, existing
-evidence, and allowed interventions. Start with diagnosis when the cause is
-unknown. Without target access, ask for a collection plan and supported
-hypotheses rather than invented results. Preserve error codes while redacting
-secrets and personal data.
+- The task or problem.
+- The exact target and relevant evidence.
+- What the agent may change.
+- How to check the result.
 
-Example:
+For example:
 
 ```text
-Use the relevant debugging skill available in this session. This test fails only in CI;
-trace the first boundary where the inputs differ. Do not print secrets.
+Use the available debugging skill to investigate this CI failure.
+Compare the failing test with the passing run. Do not edit files yet.
+Keep error codes, but do not print secrets.
 ```
 
-## Limits
+Ask for diagnosis first when the cause is unknown. If the agent cannot reach
+the target, ask what evidence it needs rather than a guessed fix.
 
-Syntax checks and simulated responses assess instructions. They do not prove a
-repair works, a remote host is healthy, or a diagnosis is correct. Incident
-closure needs target evidence and the original user-visible check.
+## Check the result
 
-Skills use only the tools and authority available in the current session. They
-do not install diagnostics or repair a machine merely by being loaded. If
-project skills are added to this checkout, their intended discovery layout is
-described in [Skill layout](../architecture/skill-layout.md).
+A syntax check does not prove that a repair worked. Repeat the original failing
+task and inspect its result. Loading a skill does not run its checks by itself.
+
+See the [project skill list](../reference/skills-inventory.md#project-skills)
+for task suggestions and [Skill development](../workflows/skill-development.md)
+to add or improve a skill.

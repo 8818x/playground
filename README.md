@@ -1,54 +1,54 @@
 # Playground
 
-Personal DeepSeek Harness (DSH) plugins and agent setup notes for Windows.
+Two plugins for DeepSeek Harness (DSH), plus guides for setup and skills.
 
-This GitHub repository is public. Both plugin manifests set `"private": true`
-to prevent accidental npm publication; that flag does not make GitHub private.
-Do not commit credentials, profile settings, session data, or local backups.
-
-## DSH plugins
-
-These are two separate plugins. ELI5 is not a rename of Reforger.
-
-| Plugin | Package | Version | Purpose |
+| Plugin | What it does | Package | Version |
 |---|---|---|---|
-| [ELI5](eli5/README.md) | `@playground/eli5` | 1.0.0 | Adds a system-prompt section asking for short, plain answers. |
-| [Reforger](reforger/README.md) | `@playground/reforger` | 1.2.0 | MCP and external-plugin controls in Settings; a searchable Skills sidebar. |
+| [ELI5](eli5/README.md) | Asks the agent to give short, plain answers. | `@playground/eli5` | 1.0.0 |
+| [Reforger](reforger/README.md) | Adds MCP and plugin controls in Settings, and a searchable Skills sidebar. | `@playground/reforger` | 1.2.0 |
 
-### Install from a local checkout
+The plugins are separate. Install either one or both.
 
-In DSH, ask the agent to install the bundle from the absolute path to `eli5`
-or `reforger` in this checkout. These folders are DSH bundles, not standalone
-web apps. No npm publishing or separate web server is needed.
+## Install in DSH
 
-If DSH reports `restart-required`, close and reopen DSH. A browser refresh is
-not enough for that result. Local directory installs link the checkout, so keep
-the folders in place and use DSH's plugin manager to remove or reinstall them.
+1. Open this checkout in DSH.
+2. Ask the agent to install `eli5`, `reforger`, or both as local bundles.
+3. Check the install result. If it says `restart-required`, close and reopen
+   DSH; refreshing the page is not enough.
+
+Local installs link to these folders. Keep them in place. Before moving or
+renaming a folder, remove its installation through DSH's plugin manager.
+No npm publishing, build step, or separate web server is needed.
+See the [installation guide](docs/guides/dsh-plugins.md) for exact package names
+and checks.
+
+## Public source, no npm publishing
+
+This GitHub repo is **public**. Both plugin manifests set `"private": true`,
+which blocks npm publication; it does not hide the source on GitHub.
+
+The plugins do not include MCP server definitions or API keys. Reforger uses
+the current DSH profile's services. ELI5 changes answer style, not permissions
+or available tools. Keep credentials, profile settings, session data, and local
+backups out of Git.
 
 ## Documentation
 
-- [DSH plugin guide](docs/guides/dsh-plugins.md) — features, installation, checks, and limits.
-- [Agent setup](docs/setup/agent-setup.md) — current DSH setup and older host snapshots.
-- [Using skills](docs/guides/using-the-skills.md) — the Skills panel and session availability.
-- [Skills inventory](docs/reference/skills-inventory.md) — current DSH view and dated observations.
-- [Project skill layout](docs/architecture/skill-layout.md) — convention if project skills are added.
-- [Skill development](docs/workflows/skill-development.md) — guidance for project skill work.
-- [Historical plugin skills catalog](docs/reference/plugin-skills.md) — not the current DSH catalog.
-- [History](docs/history/README.md) — dated setup changes.
+### Use the plugins
 
-Git still tracks a legacy `.agents/skills/` pack and `scripts/check-docs.sh`.
-They are locally deleted in the working tree; those deletions are not included
-in this plugin upload. Fresh clones retain them. The new plugin folders do
-not add project skills, and legacy skill behavior has not been revalidated.
+- [Install and check the plugins](docs/guides/dsh-plugins.md)
+- [ELI5: change the answer style](eli5/README.md)
+- [Reforger: MCP, plugins, and Skills](reforger/README.md)
+- [Find and use skills](docs/guides/using-the-skills.md)
 
-## What is not included
+### Setup and maintenance
 
-The plugin folders do not include MCP server definitions or API keys. Reforger
-reads the current DSH profile's services. ELI5 changes answer style, not access,
-permissions, or the set of available tools. Neither folder ships project skills.
-
-Local backups, experiments, and credentials are not part of the plugin upload.
-See each plugin README for known limits and the checks still needed in DSH.
+- [Set up DSH](docs/setup/agent-setup.md) — choose, install, and enable the plugins.
+- [Plugins and project skills](docs/reference/skills-inventory.md) — packages and tasks they support.
+- [Project skill layout](docs/architecture/skill-layout.md) — where project skills belong.
+- [Skill development](docs/workflows/skill-development.md) — how to change project skills.
+- [Skill-pack reference](docs/reference/plugin-skills.md) — descriptions of additional skill packs.
+- [Changelog](docs/history/README.md) — plugin changes.
 
 ## License
 
@@ -57,5 +57,4 @@ owner; this repository does not establish the original artist or its license.
 Confirm redistribution rights before reusing that artwork elsewhere.
 Alongside the source, retain this notice when sharing the icon.
 
-Documentation updated 2026-11-14. Older workstation facts remain dated rather
-than being presented as fresh checks.
+See the [changelog](docs/history/README.md) for plugin versions and changes.

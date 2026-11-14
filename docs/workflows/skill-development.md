@@ -1,34 +1,27 @@
-<div align="center">
+# Add or improve a skill
 
-# Skill development
+Put project skills in `.agents/skills/<skill-name>/`. Keep one editable copy;
+see [Project skill layout](../architecture/skill-layout.md) for compatibility links.
 
-*How to add or change a project skill without degrading it*
+## Write the change
 
-[Repository](../../README.md) · [Using the skills](../guides/using-the-skills.md)
+1. Start with a task the current instructions handle poorly. State what a good
+   result looks like.
+2. Write clear triggers and steps in `SKILL.md`. Include tool limits, allowed
+   actions, and a check for completion.
+3. Include every supporting file the instructions reference. Keep existing
+   names unless a rename is required.
+4. Add realistic test prompts and expected results under `evals/`.
 
-</div>
+## Check it
 
-Git retains a legacy project skill pack even though its files are locally
-deleted in the current working tree; those deletions are not part of the DSH
-plugin upload. When adding or maintaining a skill, put its source in
-`.agents/skills/<skill-name>/`. If a supported Claude Code runtime needs a
-compatibility path, use a local junction under `.claude/skills/`, not a second
-editable copy. Verify the installed runtime's discovery behavior before
-relying on either path.
+- Validate the frontmatter, JSON, relative links, and command syntax.
+- Try the skill on the task that prompted the change.
+- Compare the result with the expected behavior. A syntax pass alone is not enough.
+- Check that related docs still match. State any checks you could not run.
 
-1. Start from a real failure or a specific decision the current instructions
-   handle poorly. Keep existing names so callers continue to find the skill.
-2. Write clear frontmatter triggers and concise, self-contained steps. Include
-   tool and access limits, a completion check, and every referenced local file.
-3. Add realistic scenario prompts and expected behaviors under `evals/`.
-   Compare old and new responses when evaluating a behavior change.
-4. Validate frontmatter, JSON, local links, and command syntax. Check that
-   inventory counts and links match files actually present. Run safe examples
-   on the intended platform when available; report checks not run. The legacy
-   `scripts/check-docs.sh` remains tracked but is locally deleted. Review it
-   before use; it does not establish correctness of the new DSH bundles.
-5. Review the diff and repeat the original scenario before claiming improvement.
+Follow the [Agent Skills specification](https://agentskills.io/specification)
+for packaging. A skill can use only the tools and permissions available to the
+agent that loads it.
 
-The Codex system `skill-creator` may help when it is available in the current
-host. Follow the [Agent Skills specification](https://agentskills.io/specification)
-for packaging.
+See [Find and use skills](../guides/using-the-skills.md) for how to brief the agent.

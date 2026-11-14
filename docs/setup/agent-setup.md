@@ -1,70 +1,40 @@
-<div align="center">
+# Set up DSH
 
-# Agent Setup
+Use Playground's plugins to add plain answers, MCP and plugin controls, and
+a searchable Skills panel to DeepSeek Harness (DSH).
 
-*Observed workstation state behind Playground*
+## Choose the plugins
 
-[Repository](../../README.md) · [Skills inventory](../reference/skills-inventory.md)
-
-</div>
-
-## Current DSH setup — 2026-11-14
-
-This checkout now contains two separate DSH bundles: `@playground/eli5` 1.0.0
-and `@playground/reforger` 1.2.0. Both are npm-private (`private: true`), while
-this GitHub repository remains public. See the [DSH plugin guide](../guides/dsh-plugins.md)
-for local installation, features, and verification limits.
-
-ELI5 adds plain-talk instructions. Reforger adds Settings → MCP & Plugins and
-a Skills sidebar. Neither bundle includes MCP credentials or server definitions.
-The installed state belongs to the current DSH profile, not the repository.
-
-## Earlier workstation snapshot — 2026-11-03
-
-The observations below were checked on 2026-11-03, not rechecked for this DSH
-update. They must not be used as a current cross-host inventory.
-
-## Command-line tools and npm
-
-Neither `claude` nor `codex` was found on `PATH` in the checked shell. `npm`
-was available; `npm list -g --depth=0` and `npm list --depth=0` both returned
-empty at that time. These are historical observations, not a fresh package
-inventory; the older package cleanup document is not included in this repo.
-
-These checks describe this shell. They do not establish whether an editor or
-hosted agent provides an agent runtime independently.
-
-## Skills and plugins
-
-| Scope | Observed state |
+| Plugin | Use it for |
 |---|---|
-| Project skills | Legacy `.agents/skills/` files are locally deleted but remain tracked in Git; fresh clones still contain them. |
-| Claude user skills | `~/.claude/skills/` and `~/.agents/skills/` are absent. |
-| Codex user skills | `~/.codex/skills/.system/` contains five system skills: `imagegen`, `openai-docs`, `review-agent`, `skill-creator`, and `skill-installer`. |
-| Claude plugins | `installed_plugins.json` records `claude-mem@thedotmack` 15.5.0, but its cache directory is absent. The Claude CLI was not found on `PATH`. |
-| Codex plugins | The remaining `claude-mem` entries in `config.toml` are disabled. The cache contains OpenAI-curated plugin packages, but a cache entry alone does not mean a plugin is enabled. |
+| [ELI5](../../eli5/README.md) | Short answers with small words and clear next steps. |
+| [Reforger](../../reforger/README.md) | MCP and plugin controls in Settings, plus the Skills sidebar. |
 
-The [Skills inventory](../reference/skills-inventory.md) has the observed paths
-and plugin names. The [plugin skills catalog](../reference/plugin-skills.md)
-describes older bundles for reference only.
+Install either plugin or both. They do not depend on each other.
 
-## Memory and configuration
+## Install
 
-Agent configuration is user-local and may contain credentials or private
-endpoints. Inspect only the fields needed for a task and redact them before
-sharing. A plugin registry entry, cached package, or config declaration does
-not prove that a runtime is installed, enabled, authenticated, or healthy.
+1. Open this repo in DSH.
+2. Ask the agent to install the `eli5` or `reforger` folder as a local bundle.
+3. If the result says `restart-required`, close and reopen DSH.
+4. Open DSH's built-in plugin manager and check that the plugin is enabled.
 
-## If project skills are added later
+See [Install and check the plugins](../guides/dsh-plugins.md) for the full steps.
+Keep the source folders in place after installation. Remove a plugin through
+DSH before moving or renaming its folder.
 
-Use `.agents/skills/<skill-name>/` as the canonical project location. If Claude
-Code is installed and needs a compatibility path, `.claude/skills/` may point
-to the canonical directories with NTFS junctions. See [Skill layout](../architecture/skill-layout.md)
-and [Skill development](../workflows/skill-development.md). Verify the
-runtime's current discovery rules before relying on this convention.
+## Use Reforger
 
-## Privacy
+- Open **Settings → MCP & Plugins** to search servers and plugins and use their switches.
+- Open **Skills** in the right sidebar to search skills and expand descriptions.
 
-Memory, transcripts, caches, and diagnostic artifacts can contain personal or
-sensitive data. Avoid placing secrets in them; check the actual retention and
-exclusion behavior before relying on a privacy setting.
+MCP switches affect the current DSH profile, not just one workspace.
+Reforger uses existing MCP settings; it does not add servers or credentials.
+See [known limits](../../reforger/README.md#known-limits) before relying on badges
+or a switch display after an error.
+
+## Keep credentials separate
+
+Do not put API keys, profile settings, session data, or backups in the repo.
+Use DSH's credential store for secrets. Both plugin manifests use
+`"private": true` to block npm publication; the GitHub repo remains public.

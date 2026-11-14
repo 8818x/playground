@@ -1,18 +1,12 @@
-<div align="center">
+# Skill-pack reference
 
-# Historical plugin skills catalog
+Descriptions of additional third-party skill packs. These packs are optional;
+ELI5 and Reforger do not require them. Use the agent's skill menu to choose a
+skill available for your task. Pack contents and commands can change by version.
 
-*A skill-by-skill catalog of bundles seen in an earlier workstation snapshot*
-
-[Repository](../../README.md) · [Skills inventory](skills-inventory.md) · [Agent setup](../setup/agent-setup.md)
-
-</div>
-
-Historical snapshot: 2026-10-24, Claude-side versions. These bundles are not
-currently active in the checked setup; see the current
-[Skills and plugin inventory](skills-inventory.md). The descriptions below
-record what the earlier snapshot contained and should not be used to infer
-what is installed now.
+For Playground's own plugins and project skills, see
+[Plugins and project skills](skills-inventory.md). For usage steps, see
+[Find and use skills](../guides/using-the-skills.md).
 
 ---
 
@@ -40,9 +34,8 @@ prove things work before claiming they do. Invoke any of them by name.
 
 ## ponytail, the lazy senior developer
 
-One philosophy: the smallest change that fully solves the task, explained in a
-reply a busy human can read in one pass. Active by default in this workstation's
-Claude sessions.
+Focuses on the smallest change that solves the task, with an explanation a
+busy reader can understand in one pass.
 
 | Skill | In plain words |
 |---|---|
@@ -89,8 +82,8 @@ service that measures where tokens actually go.
 
 A large toolbox from Matt Pocock's repo, strongest on: stress-testing a plan by
 interviewing you, turning talk into specs and tickets, and a shared vocabulary
-for designing code modules. Ships 38 skills; the session skill menu exposes a
-subset. Everything below exists on disk and can be invoked.
+for designing code modules. The sections below group its skills by task;
+check the agent's menu for available names.
 
 ### engineering (20)
 
@@ -269,8 +262,8 @@ skills you'd invoke.
 > [!NOTE]
 > **Deliberate overlaps exist.** `tdd`, `code-review`/`ponytail-review`,
 > `handoff`, `teach` and the grill family appear in more than one plugin.
-> Each agent loads every description into context, so every duplicate costs
-> tokens. See the [setup notes](../setup/agent-setup.md#toolbox).
+> Avoid loading several skills for the same task unless each adds something
+> needed. See [Find and use skills](../guides/using-the-skills.md).
 
 > [!TIP]
 > Skills that say "use when…" trigger automatically; the rest are
