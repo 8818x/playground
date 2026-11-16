@@ -44,7 +44,8 @@ backups out of Git.
 ### Setup and maintenance
 
 - [Set up DSH](docs/setup/agent-setup.md) — choose, install, and enable the plugins.
-- [Plugins and project skills](docs/reference/skills-inventory.md) — packages and tasks they support.
+- [Plugins, skills, and MCP servers](docs/reference/skills-inventory.md) — what this
+  kit runs, and packages and tasks the plugins support.
 - [Project skill layout](docs/architecture/skill-layout.md) — where project skills belong.
 - [Skill development](docs/workflows/skill-development.md) — how to change project skills.
 - [Skill-pack reference](docs/reference/plugin-skills.md) — descriptions of additional skill packs.
