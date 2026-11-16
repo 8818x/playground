@@ -86,7 +86,6 @@ Syntax checks alone do not prove that the UI loaded or a switch worked.
 
 [icon.png](icon.png) is user-supplied artwork. Confirm redistribution rights
 before reusing it; original authorship and license have not been established.
-The [preview](docs/preview.svg) is an illustration, not a screenshot.
 
 The GitHub repo is public. The manifest's `"private": true` blocks npm
 publication; it does not hide the source.
