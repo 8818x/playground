@@ -1,6 +1,0 @@
-{
-  "meta": {
-    "title": "Reforger",
-    "description": "Settings → MCP & Plugins offers server search, connection states, MCP switches, and external-plugin search and switches for the current profile. The right-sidebar Skills tab searches the session's user-invocable catalog, filters All/User/This workspace/Bundled, and expands descriptions and available paths. Scope and external-plugin labels use heuristics and can be wrong. No skill enable/disable controls or credentials are shown. Plugin switch state should be rechecked after an error; some changes require restarting DSH."
-  }
-}

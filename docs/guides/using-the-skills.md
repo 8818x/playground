@@ -3,18 +3,14 @@
 A skill gives the agent instructions for a task. It does not grant extra tools
 or permission to change files.
 
-## Find a skill in DSH
+## See what is available
 
-With Reforger enabled:
+1. Open the agent's skill menu, or ask it which skills it can load.
+2. Search by name or description there.
+3. Ask the agent to explain a skill before you rely on it.
 
-1. Open **Skills** in the right sidebar.
-2. Search by name or description.
-3. Use **All**, **User**, **This workspace**, or **Bundled** to filter results.
-4. Click a skill name to read the full description and path, when available.
-
-The panel lists skills the user can invoke in the current session. It may omit
-skills available only to the model. It has no skill on/off or author controls.
-Scope badges can be wrong; see [Reforger's limits](../../reforger/README.md#known-limits).
+The list can differ between sessions. Skills available only to the model may
+not appear in the menu.
 
 ## Give the agent a clear task
 
@@ -41,6 +37,5 @@ the target, ask what evidence it needs rather than a guessed fix.
 A syntax check does not prove that a repair worked. Repeat the original failing
 task and inspect its result. Loading a skill does not run its checks by itself.
 
-See the [project skill list](../reference/skills-inventory.md#project-skills)
-for task suggestions and [Skill development](../workflows/skill-development.md)
-to add or improve a skill.
+See the [skill list](../reference/skills-inventory.md) for what is installed and
+[Skill development](../workflows/skill-development.md) to add or improve one.

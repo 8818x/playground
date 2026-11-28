@@ -1,48 +1,47 @@
 # Plugins, skills, and MCP servers
 
-## MCP servers
+## MCP servers are capabilities now
 
-| Server | Transport | What it gives the agent |
-|---|---|---|
-| `firecrawl` | streamable-http | Web search, scraping, and structured data. |
-| `codebase_memory` | stdio | A code graph of an indexed repo: symbols, call paths, architecture. |
-| `context7` | streamable-http | Current library and framework documentation. |
-| `playwright` | stdio | Browser control, driven through Microsoft Edge. |
-| `craft_anything` | stdio | Inspection of apps, binaries, archives, and runtime behavior. |
-| `blender` | stdio | Blender scene control through `blender-mcp`. |
+MCP servers no longer live under an `mcp-manager` entry in a DSH profile. They
+are **DS Bot capabilities** that you attach to a Bot:
 
-Define servers under the `mcp-manager` entry in your DSH profile, for example
-`~/.dsh/profiles/<name>/cordis.patch.yml`. Reforger's **Settings → MCP &
-Plugins** page lists them with a search box and a switch per server.
+| Capability | What it gives the agent |
+|---|---|
+| `craft-anything` | Inspecting apps, binaries, archives, and runtime behavior. |
+| `blender-mcp` | Blender scene control. |
+| `context7-mcp` | Current library and framework documentation. |
+| `firecrawl` | Web search, scraping, and crawling. |
+| `playwright` | Browser automation through Microsoft Edge. |
 
-`context7` and `firecrawl` authenticate with a header. Put the key in DSH's
-credential store and reference it in the profile:
+All five travel in the `mcp-suite` pack. A Bot can keep the pack Always on, or
+In catalog so tools load only for the task at hand and drop afterwards.
 
-```yaml
-headers:
-  Authorization: Bearer ${credential:DSH_CONTEXT7_MCP_KEY}
-```
+`codebase_memory` and `claude-mem` were uninstalled from this machine on
+2026-11-28. Backups live in `~/.dsh/archive/profile-desktop-20261128`.
+
+The desktop DSH profile has zero MCP servers. If you still see an `mcp-manager`
+entry in `~/.dsh/profiles/<name>/cordis.patch.yml`, it is stale.
 
 ## DSH plugins
 
-| Plugin | Package | Version | Purpose |
-|---|---|---|---|
-| [ELI5](../../eli5/README.md) | `@playground/eli5` | 1.0.0 | Short, plain answers. |
-| [Reforger](../../reforger/README.md) | `@playground/reforger` | 1.2.0 | MCP and plugin controls, plus a searchable Skills panel. |
-
-Both packages use `"private": true` to block npm publication.
-See the [installation guide](../guides/dsh-plugins.md).
+This repo no longer ships any. ELI5 and Reforger were retired on 2026-11-28 and
+removed from both the repo and the desktop profile. See the
+[changelog](../history/README.md).
 
 ## Installed skills
 
 28 skills in the user scope, at `~/.dsh/skills/<skill-name>/`. Each is a folder
 holding a `SKILL.md`. DSH loads them for every session in the profile.
 
+`~/.agents/skills/` holds two more (`find-skills`, `frontend-design`), and
+`~/.claude/skills/` carries links to the same two.
+
 ### Design
 
 | Skill | What it does |
 |---|---|
 | `impeccable` | Designs, critiques, audits, and polishes frontend interfaces. Covers hierarchy, layout, typography, color, motion, UX copy, accessibility, and design systems. |
+| `frontend-design` | Aesthetic direction and typography for new or reshaped UI. |
 
 ### Planning and specs
 
@@ -88,30 +87,18 @@ holding a `SKILL.md`. DSH loads them for every session in the profile.
 
 ## Project skills
 
-The project skill pack covers these tasks:
+This repo keeps no project skill pack. The former `.agents/skills` folder
+(`systematic-debugging`, `linux-troubleshooting`, `windows-troubleshooting`,
+`job-description-analyzer`, `jd-to-portfolio-tutor`,
+`portfolio-case-study-writer`) was removed on 2026-11-28.
 
-| Skill | Task |
-|---|---|
-| `systematic-debugging` | Trace bugs, test failures, and performance problems. |
-| `linux-troubleshooting` | Investigate Linux services, resources, and connectivity. |
-| `windows-troubleshooting` | Investigate Windows crashes, slowness, and system issues. |
-| `job-description-analyzer` | Break down a job description into requirements. |
-| `jd-to-portfolio-tutor` | Plan portfolio work around a job description. |
-| `portfolio-case-study-writer` | Write a portfolio case study. |
-
-Project skills follow the [skill layout](../architecture/skill-layout.md).
+To add a new one, follow the [skill layout](../architecture/skill-layout.md).
 Check the agent's skill menu before asking it to use a skill.
 
-## Skills in Reforger
+## Finding skills in the UI
 
-Reforger lists skills the user can invoke in the current session. The list can
-change between sessions; it is not fixed at 35. Skills available only to the
-model may not appear.
-
-Use **All**, **User**, **This workspace**, and **Bundled** to filter the list.
-Badges are inferred from paths and can be wrong. See
-[Reforger's limits](../../reforger/README.md#known-limits) and the
-[skill usage guide](../guides/using-the-skills.md).
+DSH's built-in plugin manager is the place to check what is enabled. The retired
+Reforger panel that used to list skills in the right sidebar is gone.
 
 The [skill-pack reference](plugin-skills.md) describes additional third-party
-packs. They are not required by ELI5 or Reforger.
+packs you can install yourself.

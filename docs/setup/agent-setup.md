@@ -1,40 +1,41 @@
-# Set up DSH
+# Set up DSH and DS Bot
 
-Use Playground's plugins to add plain answers, MCP and plugin controls, and
-a searchable Skills panel to DeepSeek Harness (DSH).
+Two layers are involved:
 
-## Choose the plugins
+- **DeepSeek Harness (DSH)** is the app and its profile.
+- **DS Bot** runs the team of Bots on top of DSH. It supplies MCP servers as
+  capabilities, not as profile entries.
 
-| Plugin | Use it for |
-|---|---|
-| [ELI5](../../eli5/README.md) | Short answers with small words and clear next steps. |
-| [Reforger](../../reforger/README.md) | MCP and plugin controls in Settings, plus the Skills sidebar. |
-
-Install either plugin or both. They do not depend on each other.
+No plugin from this repo needs installing. ELI5 and Reforger are retired; see
+the [changelog](../history/README.md).
 
 ## Install
 
-1. Open this repo in DSH.
-2. Ask the agent to install the `eli5` or `reforger` folder as a local bundle.
-3. If the result says `restart-required`, close and reopen DSH.
-4. Open DSH's built-in plugin manager and check that the plugin is enabled.
+1. Install the DeepSeek Harness desktop app.
+2. Add the `ds-bot` bundle to the DSH profile.
+3. Start DS Bot and open its web UI.
 
-See [Install and check the plugins](../guides/dsh-plugins.md) for the full steps.
-Keep the source folders in place after installation. Remove a plugin through
-DSH before moving or renaming its folder.
+## Attach MCP tools
 
-## Use Reforger
+Attach capabilities to a Bot instead of editing a profile:
 
-- Open **Settings → MCP & Plugins** to search servers and plugins and use their switches.
-- Open **Skills** in the right sidebar to search skills and expand descriptions.
+- `mcp-suite` is one pack holding all five servers: `craft-anything`,
+  `blender-mcp`, `context7-mcp`, `firecrawl`, `playwright`.
+- A Bot can hold the pack Always on, or In catalog so tools load only when a
+  task needs them and drop afterwards.
 
-MCP switches affect the current DSH profile, not just one workspace.
-Reforger uses existing MCP settings; it does not add servers or credentials.
-See [known limits](../../reforger/README.md#known-limits) before relying on badges
-or a switch display after an error.
+Check the capability list before assuming a tool exists. The desktop profile
+should have no `mcp-manager` entry.
 
 ## Keep credentials separate
 
-Do not put API keys, profile settings, session data, or backups in the repo.
-Use DSH's credential store for secrets. Both plugin manifests use
-`"private": true` to block npm publication; the GitHub repo remains public.
+Do not put API keys, profile settings, session data, or backups in this repo.
+Use the credential store for secrets.
+
+## Check the setup
+
+- DSH starts and the DS Bot UI loads.
+- The Bot you are testing lists the capabilities you attached.
+- A tool call that needs an MCP server succeeds.
+
+A page that renders is not proof that a tool works; run one real call.

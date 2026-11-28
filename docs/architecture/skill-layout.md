@@ -1,4 +1,15 @@
-# Project skill layout
+# Skill layout
+
+## Where skills live
+
+| Scope | Folder | Who sees it |
+|---|---|---|
+| User | `~/.dsh/skills/<skill-name>/` | Every session in the profile. |
+| User, other agent | `~/.agents/skills/`, `~/.claude/skills/` | Agents that read those paths. |
+| Project | `.agents/skills/<skill-name>/` | Sessions working in that project. |
+
+The user scope currently holds 28 skills. See
+[Plugins, skills, and MCP servers](../reference/skills-inventory.md).
 
 Keep one editable copy of each project skill:
 
@@ -14,9 +25,10 @@ with its instructions.
 
 ## Compatibility links
 
-If an agent needs `.claude/skills/` to discover skills, use links to the same
+If an agent needs `.claude/skills/` to discover skills, link to the same
 `.agents/skills/` folders rather than making a second editable copy. On Windows,
-a directory junction can provide that link.
+a directory junction provides that link. `~/.claude/skills` currently links
+`find-skills` and `frontend-design` from `~/.agents/skills`.
 
 Check the agent's discovery rules before adding links. A discovered skill is
 available to load; discovery does not run all of its checks.
@@ -29,8 +41,9 @@ available to load; discovery does not run all of its checks.
    through a junction.
 4. Check which agents use a shared skill before removing it.
 
-## Keep plugins separate
+## Keep plugins out of skill folders
 
-`eli5/` and `reforger/` are DSH plugin folders, not project skill folders.
-Keep their package files there. See [Plugins and project skills](../reference/skills-inventory.md)
-and [Skill development](../workflows/skill-development.md).
+A DSH plugin is a package with `package.json` and a `cordis.patch.yml`, not a
+skill. Do not put one inside a skills folder. See
+[Plugins and project skills](../reference/skills-inventory.md) and
+[Skill development](../workflows/skill-development.md).

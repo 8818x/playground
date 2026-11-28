@@ -1,7 +1,8 @@
 # Add or improve a skill
 
-Put project skills in `.agents/skills/<skill-name>/`. Keep one editable copy;
-see [Project skill layout](../architecture/skill-layout.md) for compatibility links.
+Put user skills in `~/.dsh/skills/<skill-name>/` and project skills in
+`.agents/skills/<skill-name>/`. Keep one editable copy; see
+[Skill layout](../architecture/skill-layout.md) for compatibility links.
 
 ## Write the change
 

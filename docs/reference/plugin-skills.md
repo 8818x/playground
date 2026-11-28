@@ -1,12 +1,11 @@
 # Skill-pack reference
 
-Descriptions of additional third-party skill packs. These packs are optional;
-ELI5 and Reforger do not require them. Use the agent's skill menu to choose a
+Descriptions of additional third-party skill packs you can install yourself.
+None are required for the current setup. Use the agent's skill menu to choose a
 skill available for your task. Pack contents and commands can change by version.
 
-For Playground's own plugins and project skills, see
-[Plugins and project skills](skills-inventory.md). For usage steps, see
-[Find and use skills](../guides/using-the-skills.md).
+For what is installed now, see [Plugins, skills, and MCP servers](skills-inventory.md).
+For usage steps, see [Find and use skills](../guides/using-the-skills.md).
 
 ---
 
@@ -214,8 +213,14 @@ Like mattpocock-skills, the session menu exposes a subset until configured.
 
 ## claude-mem, persistent memory and its automation on top
 
+> [!WARNING]
+> The claude-mem plugin and its memory worker were **uninstalled from this
+> machine on 2026-11-28**. The skills below are listed for reference only; they
+> will not load until the plugin is installed again. Session memory now comes
+> from DS Bot, not from claude-mem.
+
 Remembers past sessions and then automates the plan → build → verify → release
-loop around them. The memory core runs invisibly via hooks; these are the
+loop around them. The memory core ran invisibly via hooks; these were the
 skills you'd invoke.
 
 | Skill | In plain words |
