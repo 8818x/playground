@@ -5,10 +5,10 @@
 | Scope | Folder | Who sees it |
 |---|---|---|
 | User | `~/.dsh/skills/<skill-name>/` | Every session in the profile. |
-| User, other agent | `~/.agents/skills/`, `~/.claude/skills/` | Agents that read those paths. |
+| User, other agent | `~/.agents/skills/` | Agents that read that path. |
 | Project | `.agents/skills/<skill-name>/` | Sessions working in that project. |
 
-The user scope currently holds 28 skills. See
+The user scope currently holds 30 skills. See
 [Plugins, skills, and MCP servers](../reference/skills-inventory.md).
 
 Keep one editable copy of each project skill:
@@ -25,10 +25,13 @@ with its instructions.
 
 ## Compatibility links
 
-If an agent needs `.claude/skills/` to discover skills, link to the same
-`.agents/skills/` folders rather than making a second editable copy. On Windows,
-a directory junction provides that link. `~/.claude/skills` currently links
-`find-skills` and `frontend-design` from `~/.agents/skills`.
+Some agents only read `.claude/skills/`. If you need one of those, link to the
+`.agents/skills/` folder rather than making a second editable copy; on Windows a
+directory junction provides that link.
+
+There is no `~/.claude/skills/` on this machine right now, so nothing is shared
+that way. `~/.agents/skills/` holds `find-skills` and `frontend-design` and is
+the copy to link from if an agent needs it.
 
 Check the agent's discovery rules before adding links. A discovered skill is
 available to load; discovery does not run all of its checks.

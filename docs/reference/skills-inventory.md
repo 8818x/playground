@@ -17,7 +17,7 @@ All five travel in the `mcp-suite` pack. A Bot can keep the pack Always on, or
 In catalog so tools load only for the task at hand and drop afterwards.
 
 `codebase_memory` and `claude-mem` were uninstalled from this machine on
-2026-11-28. Backups live in `~/.dsh/archive/profile-desktop-20261128`.
+2026-11-28. No copy of their profile config remains on disk.
 
 The desktop DSH profile has zero MCP servers. If you still see an `mcp-manager`
 entry in `~/.dsh/profiles/<name>/cordis.patch.yml`, it is stale.
@@ -30,11 +30,17 @@ removed from both the repo and the desktop profile. See the
 
 ## Installed skills
 
-28 skills in the user scope, at `~/.dsh/skills/<skill-name>/`. Each is a folder
+30 skills in the user scope, at `~/.dsh/skills/<skill-name>/`. Each is a folder
 holding a `SKILL.md`. DSH loads them for every session in the profile.
 
-`~/.agents/skills/` holds two more (`find-skills`, `frontend-design`), and
-`~/.claude/skills/` carries links to the same two.
+`~/.agents/skills/` holds two more (`find-skills`, `frontend-design`). There is
+no `~/.claude/skills/` on this machine, so agents that read only that path see
+neither.
+
+Skills also arrive from DSH bundles and DS Bot capabilities — `office`, `dsh-doc`,
+`official-plugins`, `personalized-pages`, `about-review`, `proactive-tasks`,
+`tooling-docs-review` and others. They live inside the installed packages, not in
+the folders above, and this inventory does not list them.
 
 ### Design
 
@@ -73,6 +79,13 @@ holding a `SKILL.md`. DSH loads them for every session in the profile.
 | `retro` | Retrospective on a coding session. What to keep doing, what to stop. |
 | `pr` | Writes the PR body. |
 | `triage` | Moves issues and PRs through a triage state machine into agent-ready briefs. |
+
+### Documentation
+
+| Skill | What it does |
+|---|---|
+| `create-readme` | Writes a README.md for the current project, from the code and workspace. |
+| `documentation-and-adrs` | Records decisions as ADRs and finds docs that drifted from the code they describe. |
 
 ### Working with agents
 
