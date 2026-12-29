@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>บ่นซูเม่ — 8818x</title>
+  <meta name="description" content="เรื่องราวของ repo playground และประวัติส่วนตัวของ 8818x ฉบับบ่นยาว ๆ แนว lyrics">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="canonical" href="https://8818x.github.io/playground/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="บ่นซูเม่ — 8818x">
+  <meta property="og:description" content="เรื่องราวของ repo playground และประวัติส่วนตัวของ 8818x ฉบับบ่นยาว ๆ แนว lyrics">
+  <meta property="og:url" content="https://8818x.github.io/playground/">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:image" content="https://8818x.github.io/playground/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ปกอัลบั้ม บ่นซูเม่ — บ่นซูเม่ ธีมดำ แนว lyrics">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://8818x.github.io/playground/assets/og.png">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/bai-jamjuree-600-thai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/bai-jamjuree-700-thai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/fonts/fonts.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved !== 'light' && saved !== 'dark') {
+          saved = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = saved;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', saved === 'light' ? '#f4f4f1' : '#0a0a0a');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#story">ข้ามไปที่เรื่องเล่า</a>
+
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="cover-grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" stitchTiles="stitch" result="noise"/>
+        <feColorMatrix in="noise" type="saturate" values="0"/>
+      </filter>
+    </defs>
+    <symbol id="cover-art" viewBox="0 0 400 400">
+      <rect width="400" height="400" fill="#0b0b0b"/>
+      <g>
+        <circle cx="296" cy="258" r="126" fill="#161616"/>
+        <circle cx="296" cy="258" r="126" fill="none" stroke="#2c2c2c" stroke-width="1"/>
+        <circle cx="296" cy="258" r="104" fill="none" stroke="#252525" stroke-width="1"/>
+        <circle cx="296" cy="258" r="82" fill="none" stroke="#252525" stroke-width="1"/>
+        <circle cx="296" cy="258" r="40" fill="#e9e9e4"/>
+        <circle cx="296" cy="258" r="4" fill="#0b0b0b"/>
+        <text x="296" y="252" text-anchor="middle" font-size="11" font-weight="700" fill="#0b0b0b" letter-spacing="1">8818x</text>
+        <text x="296" y="266" text-anchor="middle" font-size="6.2" font-weight="600" fill="#3a3a3a" letter-spacing="1.4">PLAYGROUND</text>
+      </g>
+      <text x="24" y="156" font-size="124" font-weight="700" fill="#f4f4f2" letter-spacing="-4">บ่น</text>
+      <text x="24" y="276" font-size="124" font-weight="700" fill="#f4f4f2" letter-spacing="-4">ซูเม่</text>
+      <line x1="24" y1="322" x2="376" y2="322" stroke="#303030" stroke-width="1"/>
+      <text x="24" y="350" font-size="12.5" font-weight="600" fill="#d0d0ca" letter-spacing="1.5">8818x — PLAYGROUND TAPES</text>
+      <text x="376" y="350" font-size="12.5" font-weight="600" fill="#d0d0ca" text-anchor="end" letter-spacing="1.2">2026</text>
+      <rect width="400" height="400" filter="url(#cover-grain)" opacity=".12" style="mix-blend-mode:screen"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 5.4v13.2L18.6 12z"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="6.8" y="5" width="3.6" height="14" rx="1"/><rect x="13.6" y="5" width="3.6" height="14" rx="1"/></symbol>
+    <symbol id="icon-prev" viewBox="0 0 24 24"><rect x="5.6" y="6" width="2" height="12" rx="1"/><path d="M18.4 6.4v11.2L8.6 12z"/></symbol>
+    <symbol id="icon-next" viewBox="0 0 24 24"><rect x="16.4" y="6" width="2" height="12" rx="1"/><path d="M5.6 6.4v11.2L15.4 12z"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#top" aria-label="8818x playground — กลับขึ้นด้านบน">
+        <span class="brand__mark">8818x</span>
+        <span class="brand__sub">playground</span>
+      </a>
+      <nav class="topnav" aria-label="นำทาง">
+        <a href="#tracklist">สารบัญ</a>
+        <a href="#releases">ผลงาน</a>
+        <button class="iconbtn" id="themeToggle" type="button" aria-label="สลับธีมขาว/ดำ" aria-pressed="false" title="สลับธีมขาว/ดำ">
+          <svg class="icon" aria-hidden="true"><use href="#icon-theme"></use></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container" aria-labelledby="albumTitle">
+      <div class="hero__grid">
+        <div class="hero__cover">
+          <svg class="cover" viewBox="0 0 400 400" role="img" aria-label="ปกอัลบั้ม บ่นซูเม่ — 8818x, Playground Tapes, 2026">
+            <use href="#cover-art"></use>
+          </svg>
+        </div>
+        <div class="hero__info">
+          <h1 class="hero__title" id="albumTitle">บ่นซูเม่</h1>
+          <p class="hero__byline">
+            <a href="https://github.com/8818x">8818x</a>
+            <span aria-hidden="true">·</span>
+            <span>The Playground Tapes</span>
+          </p>
+          <div class="hero__lines" aria-label="ท่อนเปิด">
+            <p class="lyric hero__line">repo นี้เคยมีของเต็มไปหมด</p>
+            <p class="lyric hero__line">แล้วผมก็ลบมันทิ้ง</p>
+            <p class="lyric hero__line">เหลือไว้แค่ที่ว่าง กับเรื่องที่อยากเล่า</p>
+          </div>
+          <p class="hero__meta"><span>7 tracks + outro</span><span aria-hidden="true">·</span><span>34 commits</span><span aria-hidden="true">·</span><span>ก.ย.–ธ.ค. 2026</span></p>
+          <div class="hero__actions">
+            <a class="btn btn--fill" href="#track-1">เริ่มอ่าน</a>
+            <button class="btn btn--ghost" id="heroPlay" type="button">เล่นอัตโนมัติ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tracklist container" id="tracklist" aria-labelledby="tracklistTitle">
+      <div class="section-head">
+        <h2 class="section-title" id="tracklistTitle">Tracklist</h2>
+        <p class="section-desc">เรียงตามเวลาที่มันเกิดขึ้นจริง — กดที่เพลงเพื่อกระโดดไปท่อนนั้น</p>
+      </div>
+      <ol class="tracks">
+        <li>
+          <a class="tracks__row" href="#track-1">
+            <span class="tracks__idx"><span class="tracks__num">01</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+            <span class="tracks__title">ส่งการบ้าน <span class="tracks__sub">2022 – 2025</span></span>
+            <span class="tracks__dur"></span>
+          </a>
+        </li>
+        <li>
+          <a class="tracks__row" href="#track-2">
+            <span class="tracks__idx"><span class="tracks__num">02</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+            <span class="tracks__title">ของเล่นระหว่างทาง <span class="tracks__sub">2025 – 2026</span></span>
+            <span class="tracks__dur"></span>
+          </a>
+        </li>
+        <li>
+          <a class="tracks__row" href="#track-3">
+            <span class="tracks__idx"><span class="tracks__num">03</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+            <span class="tracks__title">Toolkit(ten)s <span class="tracks__sub">17 ก.ย. 2026</span></span>
+            <span class="tracks__dur"></span>
+          </a>
+        </li>
+        <li>
+          <a class="tracks__row" href="#track-4">
+            <span class="tracks__idx"><span class="tracks__num">04</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+            <span class="tracks__title">Playground <span class="tracks__sub">ต.ค. 2026</span></span>
+            <span class="tracks__dur"></span>
+          </a>
+        </li>
+        <li>
+          <a class="tracks__row" href="#track-5">
+            <span class="tracks__idx"><span class="tracks__num">05</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+            <span class="tracks__title">ELI5 กับ Reforger <span class="tracks__sub">พ.ย. 2026</span></span>
+            <span class="tracks__dur"></span>
+          </a>
+        </li>
+        <li>
+          <a class="tracks__row" href="#track-6">
+            <span class="tracks__idx"><span class="tracks__num">06</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+            <span class="tracks__title">ล้างทิ้ง <span class="tracks__sub">20 ธ.ค. 2026</span></span>
+            <span class="tracks__dur"></span>
+          </a>
+        </li>
+        <li>
+          <a class="tracks__row" href="#track-7">
+            <span class="tracks__idx"><span class="tracks__num">07</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+            <span class="tracks__title">บ่นซูเม่ <span class="tracks__sub">30 ธ.ค. 2026</span></span>
+            <span class="tracks__dur"></span>
+          </a>
+        </li>
+        <li>
+          <a class="tracks__row" href="#outro">
+            <span class="tracks__idx"><span class="tracks__num">08</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+            <span class="tracks__title">Outro — เพลงที่เปิดอยู่ <span class="tracks__sub">ตอนนี้</span></span>
+            <span class="tracks__dur"></span>
+          </a>
+        </li>
+      </ol>
+    </section>
+
+    <div class="story container" id="story">
+      <section class="track" id="track-1" data-title="ส่งการบ้าน" aria-labelledby="track-1-title">
+        <header class="track__head">
+          <p class="track__meta"><span class="track__no">Track 01</span><span aria-hidden="true">·</span><span>2022 – 2025</span></p>
+          <h2 class="track__title" id="track-1-title">ส่งการบ้าน</h2>
+        </header>
+        <div class="track__lyrics">
+          <div class="verse">
+            <p class="lyric">ประวัติส่วนตัวฉบับนี้</p>
+            <p class="lyric">ไม่ได้เริ่มตั้งแต่เกิด</p>
+            <p class="lyric">มันเริ่มตอนที่ผมกดสมัคร GitHub</p>
+            <p class="lyric">วันที่ 1 พฤศจิกายน 2022</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">ตอนนั้นไม่ได้คิดว่าจะมีเว็บส่วนตัว</p>
+            <p class="lyric">คิดแค่ว่ามีที่ให้เก็บไฟล์ส่งอาจารย์ก็พอ</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">repo แรกชื่อ Brotherhood</p>
+            <p class="lyric">เกมต่อสู้ 2D เขียนด้วย Java</p>
+            <p class="lyric">มี Yasuo กับ Yone สู้กันกลางจอ</p>
+            <p class="lyric">ผมไม่ได้ถามใครว่ามันสมควรไหม</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">จากนั้นก็มีของส่งการบ้านตามมา</p>
+            <p class="lyric">Numerical Methods กับ Tnalp</p>
+            <p class="lyric">ร้านไอศกรีม Swainsense</p>
+            <p class="lyric">ที่จอดรถ IoT กับ Ticketlemon</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">ในคำอธิบายทุกอันมีคำว่า Year 1, Year 2 หรือ Year 3</p>
+            <p class="lyric">เหมือนใบปริญญาที่ไม่ต้องมีชื่อมหาวิทยาลัย</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">ผมทำเท่าที่อาจารย์สั่ง</p>
+            <p class="lyric">ส่งเสร็จก็ปิดเทอม</p>
+            <p class="lyric">ไม่เคยคิดว่ามันจะถูกเอามาเรียงเป็นเรื่องเล่า</p>
+            <p class="lyric">จนกระทั่งวันนี้</p>
+          </div>
+          <p class="lyric lyric--note">↳ สมัคร GitHub 1 พ.ย. 2022 · repo แรก <a href="https://github.com/8818x/Brotherhood">Brotherhood</a> 24 พ.ย. 2022</p>
+        </div>
+      </section>
+
+      <section class="track" id="track-2" data-title="ของเล่นระหว่างทาง" aria-labelledby="track-2-title">
+        <header class="track__head">
+          <p class="track__meta"><span class="track__no">Track 02</span><span aria-hidden="true">·</span><span>2025 – 2026</span></p>
+          <h2 class="track__title" id="track-2-title">ของเล่นระหว่างทาง</h2>
+        </header>
+        <div class="track__lyrics">
+          <div class="verse">
+            <p class="lyric">พ้นจากการส่งการบ้าน</p>
+            <p class="lyric">ผมก็เริ่มทำของที่ไม่มีใครสั่ง</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">ปี 2025: hacker-news-reader</p>
+            <p class="lyric">Next.js กับ React 19</p>
+            <p class="lyric">ดึงข่าวสด ๆ จาก Hacker News</p>
+            <p class="lyric">ไม่มี database ไม่มี cache</p>
+            <p class="lyric">ทุกครั้งที่เปิดคือวิ่งไปเอาของจริง</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">ปี 2026: helmarchive</p>
+            <p class="lyric">ที่เก็บงานเขียนส่วนตัวบน Astro 6</p>
+            <p class="lyric">deploy ครั้งเดียว แล้วเขียนได้ตลอด</p>
+            <p class="lyric">ไม่มี analytics ไม่มี SEO ไม่มีใครถามยอดวิว</p>
+            <p class="lyric">— เว็บที่มีไว้เพื่อเขียนจริง ๆ</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">ปี 2026: sparkling-orange</p>
+            <p class="lyric">อ่านสลิปโอนเงินภาษาไทยเป็น CSV กับ Excel</p>
+            <p class="lyric">ใช้ OCR ในเครื่อง ไม่มีการอัปโหลดสลิปขึ้นที่ไหน</p>
+            <p class="lyric">รองรับตั้งแต่ KBank ไปจนถึง PaoTang</p>
+            <p class="lyric">ทำไว้ให้ตัวเองใช้ตอนต้องสรุปค่าใช้จ่าย</p>
+            <p class="lyric">และดีใจที่มันใช้ได้จริง</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">ปี 2026: kyuu</p>
+            <p class="lyric">ไดอารี่ข้าว 36 จาน จาก 7 ร้าน 5 เมนู</p>
+            <p class="lyric">ชื่ออ่านว่า "คิว"</p>
+            <p class="lyric">static site ล้วน ไม่มี build step</p>
+            <p class="lyric">มีทั้งแผนที่กับสมุดภาพ</p>
+            <p class="lyric">เป็นเว็บที่ผมเปิดดูเองแล้วยิ้มได้</p>
+          </div>
+          <p class="lyric lyric--note">↳ ทั้งหมดเป็น repo สาธารณะ ดูรายชื่อเต็มได้ที่ <a href="#releases">Discography</a> ข้างล่าง</p>
+        </div>
+      </section>
+
+      <section class="track" id="track-3" data-title="Toolkit(ten)s" aria-labelledby="track-3-title">
+        <header class="track__head">
+          <p class="track__meta"><span class="track__no">Track 03</span><span aria-hidden="true">·</span><span>17 กันยายน 2026</span></p>
+          <h2 class="track__title" id="track-3-title">Toolkit(ten)s</h2>
+        </header>
+        <div class="track__lyrics">
+          <div class="verse">
+            <p class="lyric">17 กันยายน 2026</p>
+            <p class="lyric">commit แรกของ repo นี้ถูกส่งขึ้นไป</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">ตอนนั้นมันยังไม่ชื่อ playground</p>
+            <p class="lyric">มันชื่อ Toolkit(ten)s</p>
+            <p class="lyric">"A portable field kit for coding agents"</p>
+            <p class="lyric">Claude Code กับ Codex บน setup เดียวกัน</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">ผมยัดของลงไปเต็มเลย</p>
+            <p class="lyric">3 plugin: caveman, ponytail, mattpocock-skills</p>
+            <p class="lyric">11 skills แยก</p>
+            <p class="lyric">4 MCP server: codebase-memory-mcp, context7, firecrawl, playwright</p>
+            <p class="lyric">แล้วก็ debug kit อีกหนึ่งชุด</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">README เขียนยาวเป็นว่าว</p>
+            <p class="lyric">มีตารางเทียบเวอร์ชัน CLI</p>
+            <p class="lyric">มีลิงก์ไปทุกปลั๊ก</p>
+            <p class="lyric">มี warning ว่า config มี API key — อย่าแชร์ไฟล์พวกนั้น</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">วันนั้นผมคิดว่าจะดูแลมันไปตลอด</p>
+            <p class="lyric">ตอนนี้กลับมาดู ก็ขำตัวเองนิดหนึ่ง</p>
+          </div>
+          <p class="lyric lyric--note">↳ <a href="https://github.com/8818x/playground/commit/db81c47">db81c47</a> · 17 ก.ย. 2026 — "feat: Toolkit(ten)s — agent setup baseline"</p>
+        </div>
+      </section>
+
+      <section class="track" id="track-4" data-title="Playground" aria-labelledby="track-4-title">
+        <header class="track__head">
+          <p class="track__meta"><span class="track__no">Track 04</span><span aria-hidden="true">·</span><span>ตุลาคม 2026</span></p>
+          <h2 class="track__title" id="track-4-title">Playground</h2>
+        </header>
+        <div class="track__lyrics">
+          <div class="verse">
+            <p class="lyric">ตุลาคม 2026</p>
+            <p class="lyric">ผมเปลี่ยนชื่อ repo เป็น Playground</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">"kit" ฟังดูจริงจังเกินไป</p>
+            <p class="lyric">"playground" ฟังดูเหมือนไม่จริงจัง</p>
+            <p class="lyric">แต่มันตรงกับตัวมันเองที่สุด</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">จากนั้นก็มีเรื่องให้แก้เรื่อย ๆ</p>
+            <p class="lyric">reset kit to current stack — ECC ออก, claude-mem กับ impeccable เข้ามา</p>
+            <p class="lyric">task-observer โผล่มาแล้วก็หายไป</p>
+            <p class="lyric">จนผมเลิกนับว่าอะไรอยู่ อะไรไม่อยู่</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">ผมย้าย docs เข้าไปอยู่ใน 5 โฟลเดอร์</p>
+            <p class="lyric">setup, guides, workflows, architecture, reference</p>
+            <p class="lyric">แล้วเขียน check-docs.sh ไว้ตรวจว่า</p>
+            <p class="lyric">"จำนวน skill ที่เขียนใน docs ตรงกับของจริงไหม"</p>
+            <p class="lyric">เพราะผมเจอมันไม่ตรงซ้ำแล้วซ้ำอีก</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">ตุลาคมมี 4 PR</p>
+            <p class="lyric">docs/add-superpowers-claude สามครั้ง</p>
+            <p class="lyric">feat/agent-toolkit-docs อีกหนึ่ง</p>
+            <p class="lyric">ส่วนใหญ่คือผมเขียน docs แล้วกลับมาแก้ docs ตัวเอง</p>
+            <p class="lyric">ฟังดูน่าภูมิใจ แต่มันคือการเดินวนในห้องของตัวเอง</p>
+          </div>
+          <p class="lyric lyric--note">↳ <a href="https://github.com/8818x/playground/commit/1254eb9">1254eb9</a> rebrand · 22 ต.ค. 2026 · PR <a href="https://github.com/8818x/playground/pull/1">#1</a>–<a href="https://github.com/8818x/playground/pull/4">#4</a> · 22, 29, 31 ต.ค. 2026</p>
+        </div>
+      </section>
+
+      <section class="track" id="track-5" data-title="ELI5 กับ Reforger" aria-labelledby="track-5-title">
+        <header class="track__head">
+          <p class="track__meta"><span class="track__no">Track 05</span><span aria-hidden="true">·</span><span>14 – 28 พฤศจิกายน 2026</span></p>
+          <h2 class="track__title" id="track-5-title">ELI5 กับ Reforger</h2>
+        </header>
+        <div class="track__lyrics">
+          <div class="verse">
+            <p class="lyric">พฤศจิกายน 2026</p>
+            <p class="lyric">ผมอยากลองเขียน plugin เองบ้าง</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">ตัวแรกชื่อ ELI5</p>
+            <p class="lyric">อธิบายให้สั้น ใช้คำง่าย ไม่เกินสองตัวเลือก</p>
+            <p class="lyric">มี locale ไทยกับอังกฤษ</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">ตัวที่สองชื่อ Reforger</p>
+            <p class="lyric">เพิ่มหน้า Settings → MCP &amp; Plugins</p>
+            <p class="lyric">ค้นหาได้ สวิตช์เปิดปิดได้</p>
+            <p class="lyric">มี Skills sidebar ที่ค้นหาได้ กรองได้สี่แบบ กางรายละเอียดได้</p>
+            <p class="lyric">มีไอคอน มีภาพตัวอย่าง</p>
+            <p class="lyric">client.js เขียนไป 522 บรรทัด</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">27 ไฟล์ +1,090 บรรทัด</p>
+            <p class="lyric">แล้วก็มี changelog เขียนว่า "Reforger 1.2.0"</p>
+            <p class="lyric">เหมือนมันเป็นซอฟต์แวร์ที่โตมาเป็นปี</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">14 วันต่อมา — 28 พฤศจิกายน</p>
+            <p class="lyric">ผมเลิกใช้ทั้งคู่</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">ไม่ใช่เพราะมันพัง</p>
+            <p class="lyric">แต่เพราะผมไม่ใช้แล้ว</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">ลบ plugin ทั้งสองออกจาก repo และจากโปรไฟล์</p>
+            <p class="lyric">ลบ junction ที่ค้างอยู่</p>
+            <p class="lyric">เขียน docs ใหม่ว่า MCP คือ capability ของ DS Bot</p>
+            <p class="lyric">ไม่ใช่ plugin อีกต่อไป</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">14 วัน</p>
+            <p class="lyric">นั่นคืออายุขัยของ plugin ที่ผมทุ่มเท</p>
+            <p class="lyric">— คุ้มไหม ก็ไม่รู้ แต่ได้ลองแล้ว</p>
+          </div>
+          <p class="lyric lyric--note">↳ <a href="https://github.com/8818x/playground/commit/8c04dca">8c04dca</a> · 14 พ.ย. 2026 — 27 files changed, 1090 insertions(+), 497 deletions(-) · <a href="https://github.com/8818x/playground/commit/f05bf7a">f05bf7a</a> · 28 พ.ย. 2026 — retire ELI5/Reforger</p>
+        </div>
+      </section>
+
+      <section class="track" id="track-6" data-title="ล้างทิ้ง" aria-labelledby="track-6-title">
+        <header class="track__head">
+          <p class="track__meta"><span class="track__no">Track 06</span><span aria-hidden="true">·</span><span>20 ธันวาคม 2026</span></p>
+          <h2 class="track__title" id="track-6-title">ล้างทิ้ง</h2>
+        </header>
+        <div class="track__lyrics">
+          <div class="verse">
+            <p class="lyric">20 ธันวาคม 2026</p>
+            <p class="lyric">ผมตัดสินใจทำสิ่งที่ผมไม่เคยทำกับ repo นี้</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">ลบมันทิ้ง</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">commit: chore: clear repo, keep only empty README</p>
+            <p class="lyric">10 files changed, 683 deletions(-)</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">docs ทั้งเจ็ดไฟล์</p>
+            <p class="lyric">LICENSE กับ .gitignore</p>
+            <p class="lyric">โฟลเดอร์ทดลองที่ยังค้างอยู่ในเครื่อง</p>
+            <p class="lyric">ก็ถูกลบไปด้วยในวันนั้น</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">เหลืออยู่แค่ README.md ขนาด 0 ไบต์</p>
+            <p class="lyric">กับ .git ที่ยังจำทุกอย่างไว้แทน</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">ผมไม่ได้ลบเพราะมันพัง</p>
+            <p class="lyric">ผมแค่อยากรู้ว่าถ้าไม่มีอะไรเลย</p>
+            <p class="lyric">ผมจะเริ่มจากอะไรอีกครั้ง</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">แล้วคำตอบก็คือ</p>
+            <p class="lyric">ผมเปิด README ที่ว่าง ๆ แล้วนั่งคิดว่า</p>
+            <p class="lyric">"เอาไงต่อดีวะ"</p>
+          </div>
+          <p class="lyric lyric--note">↳ <a href="https://github.com/8818x/playground/commit/e232fb4">e232fb4</a> · 20 ธ.ค. 2026 — 10 files changed, 683 deletions(-) · <a href="https://github.com/8818x/playground">8818x/playground</a></p>
+        </div>
+      </section>
+
+      <section class="track" id="track-7" data-title="บ่นซูเม่" aria-labelledby="track-7-title">
+        <header class="track__head">
+          <p class="track__meta"><span class="track__no">Track 07</span><span aria-hidden="true">·</span><span>30 ธันวาคม 2026</span></p>
+          <h2 class="track__title" id="track-7-title">บ่นซูเม่</h2>
+        </header>
+        <div class="track__lyrics">
+          <div class="verse">
+            <p class="lyric">วันนี้ 30 ธันวาคม 2026</p>
+            <p class="lyric">ผมกลับมาที่ repo เดิมพร้อมไอเดียใหม่</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">คราวนี้ไม่ใช่ kit</p>
+            <p class="lyric">ไม่ใช่ docs</p>
+            <p class="lyric">ไม่ใช่ plugin</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">อยากเล่าเรื่องเฉย ๆ</p>
+            <p class="lyric">ว่า repo นี้ผ่านอะไรมา</p>
+            <p class="lyric">และผมผ่านอะไรมาเหมือนกัน</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">เลยเป็นเว็บที่คุณกำลังอ่านอยู่นี้</p>
+            <p class="lyric">ขาวดำ minimal</p>
+            <p class="lyric">แนว lyrics ของ Spotify</p>
+            <p class="lyric">เลื่อนลงไปเรื่อย ๆ แล้วบรรทัดที่อ่านจะค่อย ๆ สว่างขึ้น</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">ไม่มี resume</p>
+            <p class="lyric">ไม่มีตารางทักษะ</p>
+            <p class="lyric">ไม่มีคำว่า passionate หรือ detail-oriented</p>
+            <p class="lyric">มีแค่ผมบ่นยาว ๆ</p>
+            <p class="lyric">ตามประสาคนที่ลบ repo ตัวเองทิ้งแล้วอยากอธิบายกับใครสักคน</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">ถ้าอ่านมาถึงตรงนี้</p>
+            <p class="lyric">ขอบคุณที่ฟังจนจบ</p>
+            <p class="lyric">ถ้าไม่ถึง ก็ขอบคุณที่เลื่อนผ่าน</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">ไม่ว่าจะยังไง</p>
+            <p class="lyric">มันก็ยังชื่อ playground อยู่ดี</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="track track--outro" id="outro" data-title="เพลงที่เปิดอยู่" aria-labelledby="outro-title">
+        <header class="track__head">
+          <p class="track__meta"><span class="track__no">Outro</span><span aria-hidden="true">·</span><span>ตอนนี้</span></p>
+          <h2 class="track__title" id="outro-title">เพลงที่เปิดอยู่</h2>
+        </header>
+        <div class="track__lyrics">
+          <div class="verse">
+            <p class="lyric">เพลงที่ผมเปิดอยู่ตอนนี้</p>
+            <p class="lyric">AEAO — Dynamicduo, DJ Premier</p>
+            <p class="lyric">Track of the month</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">เพลงก่อนหน้า</p>
+            <p class="lyric">bad — wave to earth</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">ส่วน playlist ทั้งหก</p>
+            <p class="lyric">ผมเก็บออกไปแล้ว</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">ไม่ต้องมีหรอก ของบางอย่าง</p>
+            <p class="lyric">อยู่ได้โดยไม่ต้องมีรายการให้ตรวจ</p>
+          </div>
+          <div class="verse">
+            <p class="lyric">จบ.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="releases container" id="releases" aria-labelledby="releasesTitle">
+      <div class="section-head">
+        <h2 class="section-title" id="releasesTitle">ผลงานที่ยังเปิดอยู่</h2>
+        <p class="section-desc">Discography — เฉพาะ repo สาธารณะ เรียงจากใหม่ไปเก่า</p>
+      </div>
+      <ol class="releases__list">
+        <li class="release">
+          <a class="release__row" href="https://github.com/8818x/kyuu">
+            <span class="release__year">2026</span>
+            <span class="release__body">
+              <span class="release__name">kyuu <svg class="icon icon--arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+              <span class="release__desc">ไดอารี่ข้าวและแผนที่ร้านอาหาร 36 จาน 7 ร้าน</span>
+            </span>
+            <span class="release__lang">JavaScript</span>
+          </a>
+        </li>
+        <li class="release">
+          <a class="release__row" href="https://github.com/8818x/8818x">
+            <span class="release__year">2026</span>
+            <span class="release__body">
+              <span class="release__name">8818x <svg class="icon icon--arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+              <span class="release__desc">Profile README ที่กลายเป็น music dashboard ขาวดำ</span>
+            </span>
+            <span class="release__lang">JavaScript</span>
+          </a>
+        </li>
+        <li class="release">
+          <a class="release__row" href="https://github.com/8818x/playground">
+            <span class="release__year">2026</span>
+            <span class="release__body">
+              <span class="release__name">playground <svg class="icon icon--arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+              <span class="release__desc">repo นี้แหละ — เรื่องที่คุณกำลังอ่าน</span>
+            </span>
+            <span class="release__lang">HTML</span>
+          </a>
+        </li>
+        <li class="release">
+          <a class="release__row" href="https://github.com/8818x/sparkling-orange">
+            <span class="release__year">2026</span>
+            <span class="release__body">
+              <span class="release__name">sparkling-orange <svg class="icon icon--arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+              <span class="release__desc">OCR สลิปโอนเงินไทย → CSV กับ Excel</span>
+            </span>
+            <span class="release__lang">Python</span>
+          </a>
+        </li>
+        <li class="release">
+          <a class="release__row" href="https://github.com/8818x/helmarchive">
+            <span class="release__year">2026</span>
+            <span class="release__body">
+              <span class="release__name">helmarchive <svg class="icon icon--arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+              <span class="release__desc">ที่เก็บงานเขียนส่วนตัวบน Astro 6</span>
+            </span>
+            <span class="release__lang">Astro</span>
+          </a>
+        </li>
+        <li class="release">
+          <a class="release__row" href="https://github.com/8818x/hacker-news-reader">
+            <span class="release__year">2025</span>
+            <span class="release__body">
+              <span class="release__name">hacker-news-reader <svg class="icon icon--arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+              <span class="release__desc">Hacker News reader เล็ก ๆ ด้วย Next.js</span>
+            </span>
+            <span class="release__lang">TypeScript</span>
+          </a>
+        </li>
+        <li class="release">
+          <a class="release__row" href="https://github.com/8818x/Ticketlemon">
+            <span class="release__year">2024</span>
+            <span class="release__body">
+              <span class="release__name">Ticketlemon <svg class="icon icon--arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+              <span class="release__desc">NFT ticketing (Year 3)</span>
+            </span>
+            <span class="release__lang">JavaScript</span>
+          </a>
+        </li>
+        <li class="release">
+          <a class="release__row" href="https://github.com/8818x/Parking-Simulation">
+            <span class="release__year">2024</span>
+            <span class="release__body">
+              <span class="release__name">Parking-Simulation <svg class="icon icon--arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+              <span class="release__desc">ที่จอดรถ IoT (Year 3)</span>
+            </span>
+            <span class="release__lang">C++</span>
+          </a>
+        </li>
+        <li class="release">
+          <a class="release__row" href="https://github.com/8818x/Swainsense">
+            <span class="release__year">2024</span>
+            <span class="release__body">
+              <span class="release__name">Swainsense <svg class="icon icon--arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+              <span class="release__desc">ร้านไอศกรีม (Year 1)</span>
+            </span>
+            <span class="release__lang">Python</span>
+          </a>
+        </li>
+        <li class="release">
+          <a class="release__row" href="https://github.com/8818x/Tnalp">
+            <span class="release__year">2023</span>
+            <span class="release__body">
+              <span class="release__name">Tnalp <svg class="icon icon--arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+              <span class="release__desc">อีคอมเมิร์ซ (Year 2)</span>
+            </span>
+            <span class="release__lang">JavaScript</span>
+          </a>
+        </li>
+        <li class="release">
+          <a class="release__row" href="https://github.com/8818x/NumericalMethods">
+            <span class="release__year">2022</span>
+            <span class="release__body">
+              <span class="release__name">NumericalMethods <svg class="icon icon--arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+              <span class="release__desc">Numerical Methods (Year 2)</span>
+            </span>
+            <span class="release__lang">JavaScript</span>
+          </a>
+        </li>
+        <li class="release">
+          <a class="release__row" href="https://github.com/8818x/Brotherhood">
+            <span class="release__year">2022</span>
+            <span class="release__body">
+              <span class="release__name">Brotherhood <svg class="icon icon--arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+              <span class="release__desc">เกมต่อสู้ Java 2D (Year 2) — Yasuo ปะทะ Yone</span>
+            </span>
+            <span class="release__lang">Java</span>
+          </a>
+        </li>
+      </ol>
+      <p class="releases__foot">ไม่นับ fork อย่าง claude-mem-marian — อันนั้นเอามาไว้ศึกษาเฉย ๆ</p>
+    </section>
+
+    <footer class="credits container" aria-labelledby="creditsTitle">
+      <h2 class="section-title" id="creditsTitle">Liner notes</h2>
+      <div class="credits__grid">
+        <div>
+          <h3>ที่มา</h3>
+          <p>เรื่องเล่านี้ประกอบจาก git log ของ <a href="https://github.com/8818x/playground">8818x/playground</a> 34 commits (17 ก.ย. – 20 ธ.ค. 2026), repo สาธารณะบน GitHub ของ 8818x และ README โปรไฟล์</p>
+        </div>
+        <div>
+          <h3>เพลงประกอบ</h3>
+          <p><a href="https://open.spotify.com/track/3TPvrMAd1hbPRXuHCRX0Pl">AEAO</a> — Dynamicduo, DJ Premier<br><a href="https://open.spotify.com/track/6H67gFuycHyTOROX2M4bbs">bad</a> — wave to earth</p>
+        </div>
+        <div>
+          <h3>เว็บ</h3>
+          <p>static ล้วน — HTML, CSS, JavaScript ไม่มี build step ไม่มี analytics ไม่มีคุกกี้</p>
+        </div>
+      </div>
+      <p class="credits__sig"><span>© 2026 8818x</span><span><a href="https://github.com/8818x/playground">source on GitHub</a></span></p>
+    </footer>
+  </main>
+
+  <div class="player" id="player" role="region" aria-label="ตัวเล่นเรื่องเล่า">
+    <div class="player__progress" aria-hidden="true"><span id="progressFill"></span></div>
+    <div class="player__inner">
+      <div class="player__now">
+        <svg class="player__cover" viewBox="0 0 400 400" aria-hidden="true"><use href="#cover-art"></use></svg>
+        <span class="player__text">
+          <span class="player__eyebrow">
+            <span class="eq player__eq" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="playerEyebrow">อัลบั้ม</span>
+          </span>
+          <span class="player__title" id="playerTitle">บ่นซูเม่</span>
+          <span class="player__artist" id="playerArtist">8818x — The Playground Tapes</span>
+        </span>
+      </div>
+      <div class="player__controls">
+        <button class="iconbtn" id="prevTrack" type="button" aria-label="ท่อนก่อนหน้า" title="ท่อนก่อนหน้า">
+          <svg class="icon" aria-hidden="true"><use href="#icon-prev"></use></svg>
+        </button>
+        <button class="playbtn" id="playToggle" type="button" aria-label="เล่นอัตโนมัติ" aria-pressed="false" title="เล่นอัตโนมัติ">
+          <svg class="icon icon--play" aria-hidden="true"><use href="#icon-play"></use></svg>
+          <svg class="icon icon--pause" aria-hidden="true"><use href="#icon-pause"></use></svg>
+        </button>
+        <button class="iconbtn" id="nextTrack" type="button" aria-label="ท่อนถัดไป" title="ท่อนถัดไป">
+          <svg class="icon" aria-hidden="true"><use href="#icon-next"></use></svg>
+        </button>
+      </div>
+      <div class="player__time"><span id="timeNow">0:00</span><span aria-hidden="true"> / </span><span id="timeTotal">0:00</span></div>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
