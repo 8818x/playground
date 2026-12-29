@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>playground</title>
+  <meta name="description" content="Notes on sandboxes, toys, and growing up in the age of coding agents.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      background: #fff;
+    }
+
+    body {
+      margin: 0;
+      color: #000;
+      font-family: Consolas, "Cascadia Mono", "SFMono-Regular", Menlo, "DejaVu Sans Mono", "Liberation Mono", "Courier New", monospace;
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    main {
+      max-width: 68ch;
+      margin: 0 auto;
+      padding: clamp(48px, 12vh, 120px) 24px 120px;
+    }
+
+    h1 {
+      margin: 0 0 2.6em;
+      font-size: 1em;
+      font-weight: 700;
+      line-height: inherit;
+    }
+
+    p {
+      margin: 0 0 1.8em;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    ::selection {
+      background: #000;
+      color: #fff;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 0.55ch;
+      height: 1.05em;
+      margin-left: 0.12ch;
+      vertical-align: -0.16em;
+      background: currentColor;
+      animation: blink 1.06s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%,
+      50% {
+        opacity: 1;
+      }
+      50.01%,
+      100% {
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html,
+      body {
+        background: #000;
+      }
+
+      body {
+        color: #fff;
+      }
+
+      ::selection {
+        background: #fff;
+        color: #000;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cursor {
+        animation: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        font-size: 15px;
+        line-height: 1.75;
+      }
+
+      main {
+        padding: 44px 20px 88px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>playground</h1>
+
+    <p>When I was a kid, I had this dream of having my own playground. A slide, a swing, all of it on a sandbox. I mean, the sandbox or playground we dream about has to have stuff like that, you know? Then as I grew up, it went from toys to a computer, a phone, a motorcycle, shoes, or my own personal stuff. Something like that.</p>
+
+    <p>For me — a developer who's been unemployed for a whole year now — my sandbox, my playground, is pretty much a sandbox for trying out tools, libs, projects, or repos that look interesting.</p>
+
+    <p>I just want to play around with it, keep adding to it — until I finally realized that the right sandbox for me right now is an empty one. A sandbox that doesn't need anything in it. Because the more you put in, instead of feeling like toys in a playground you're supposed to be having fun with, it turns into thorns that stab you when you run around in it. Not fun at all.</p>
+
+    <p>The world's spinning so fast, honestly, I'm starting to fall behind a bit.</p>
+
+    <p>2024: I did an internship as a full stack dev. I think it was around GPT-3.2 back then — I was still copying code and pasting it into chat. Windsurf was already out by then, too. I'd just sit there pressing Tab the whole time.</p>
+
+    <p>2025: I graduated. It was a year where I didn't expect anything to happen, but it happened anyway. Unemployed, no money, going to interviews — but something bugged me. The moment I said I use AI as a coding agent, like, one you open in a terminal — that was somehow the wrong thing to say back then.</p>
+
+    <p>2026: I'm still not over that. I remember by late 2025 people were already starting to use coding agents. Old-school IDEs — if you're not looking at the git graph or making small edits, why would anyone even open one?</p>
+
+    <p>From mid-year onward, Anthropic and OpenAI were releasing models like crazy. I've never seen anything advance that fast before. Next thing I knew, OpenAI had already dropped GPT-5. And job interviews? I don't even know why we still do live coding, when most of the work now is designing workflows so agents can do the job in an environment you've set up. Then at the end of the year OpenBot came out. Boom. Easy life now.</p>
+
+    <p>Early in the year there was OpenClaw (China was even teaching people how to install it), then it became Dots, GrokBot — though the subscription is a bit pricey — and then at the end of the year, OpenBot.</p>
+
+    <p>Even though from early to mid-year I was still throwing tasks at Claude, by the end of the year it was all about giving an agent a CLI and just throwing work into it. The trend's moving so fast I don't even know what to do anymore. Chatbot -&gt; autocomplete -&gt; coding agent -&gt; multi-agent orchestrator. All of that happened in two years. Holy.</p>
+
+    <p>Earlier this year I watched a clip where a guy was saying he'd written some tools to remotely connect to Claude Code on his computer. But by the end of the year, OpenBot could do it with the Phone feature that came with it. Insanely unbelievable, right?<span class="cursor" aria-hidden="true"></span></p>
+  </main>
+</body>
+</html>
